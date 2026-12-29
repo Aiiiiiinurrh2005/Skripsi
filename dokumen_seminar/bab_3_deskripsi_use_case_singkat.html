@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Bab III - Deskripsi Aktor &amp; Use Case (Versi Ringkas Skripsi)</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.5; color: #000; max-width: 900px; margin: 30px auto; padding: 0 25px; }
+        h3 { font-size: 13pt; font-weight: bold; margin-top: 20px; margin-bottom: 10px; }
+        h4 { font-size: 12pt; font-weight: bold; margin-top: 18px; margin-bottom: 8px; }
+        p { text-align: justify; margin: 8px 0; text-indent: 0.5in; }
+        p.table-caption { text-align: center; font-weight: bold; margin-top: 18px; margin-bottom: 8px; text-indent: 0; font-size: 12pt; }
+        table { border-collapse: collapse; width: 100%; margin: 8px 0 22px 0; font-size: 11pt; }
+        th, td { border: 1px solid #000; padding: 6px 8px; vertical-align: top; text-align: justify; }
+        th { background-color: #f2f2f2; font-weight: bold; text-align: center; }
+        td.center { text-align: center; }
+        td.left { text-align: left; }
+        hr { border: 0; border-top: 1px solid #ddd; margin: 20px 0; }
+    </style>
+</head>
+<body>
+<h3>3.x Perancangan Sistem (<em>Use Case Diagram</em>)</h3>
+<p><em>Use Case Diagram</em> dirancang untuk menggambarkan interaksi fungsional antara pengguna (aktor) dengan <strong>Sistem Informasi Pemesanan dan Manajemen Produksi Percetakan &amp; Sablon pada CV Hari Dua Putra</strong>. Berdasarkan Gambar 3.x, sistem ini membagi hak akses layanan menjadi empat aktor yang saling terintegrasi guna mempermudah proses pemesanan daring, pengelolaan produksi <em>workshop</em>, hingga pelaporan keuangan secara <em>real-time</em>.</p>
+<hr>
+<h4>A. Deskripsi Aktor (<em>Actor Definition</em>)</h4>
+<p>Aktor yang terlibat dalam pengoperasian sistem ini dijelaskan secara ringkas pada Tabel 3.1 berikut:</p>
+<p class="table-caption"><strong>Tabel 3.1 Identifikasi dan Deskripsi Aktor Sistem</strong></p>
+<table>
+<tr><th><strong>No.</strong></th><th><strong>Nama Aktor</strong></th><th><strong>Jenis Aktor</strong></th><th><strong>Deskripsi Peran</strong></th></tr>
+<tr><td class="center">1</td><td class="left"><strong>Pelanggan (<em>Customer</em>)</strong></td><td class="left">Aktor Utama</td><td>Pengguna umum yang mengakses website tanpa harus mendaftar akun (<em>login</em>). Pelanggan dapat melihat katalog produk, menghitung estimasi harga grosir, mengunggah file desain, melakukan pemesanan (<em>checkout</em>), serta memantau progres pengerjaan secara mandiri.</td></tr>
+<tr><td class="center">2</td><td class="left"><strong>Admin Toko (<em>Kasir / Operator</em>)</strong></td><td class="left">Aktor Utama</td><td>Staf operasional toko yang bertugas mengelola data master (kategori, produk, pelanggan, dan biaya modal), memverifikasi bukti pembayaran, memperbarui tahapan status produksi, mencetak nota pesanan, serta merekap laporan penjualan harian kasir.</td></tr>
+<tr><td class="center">3</td><td class="left"><strong>Pemilik Toko (<em>Owner</em>)</strong></td><td class="left">Aktor Utama</td><td>Pimpinan usaha yang memantau kinerja keuangan bisnis secara keseluruhan melalui <em>dashboard</em> eksekutif, meliputi total omzet, perbandingan arus kas tunai dan transfer, penyesuaian modal HPP produk, hingga pencetakan laporan keuangan resmi.</td></tr>
+<tr><td class="center">4</td><td class="left"><strong>Gateway WhatsApp (<em>Fonnte API</em>)</strong></td><td class="left">Aktor Pendukung</td><td>Sistem eksternal berbasis API yang bertugas mengirimkan pesan notifikasi nota digital dan pembaruan progres produksi secara otomatis ke WhatsApp pelanggan, serta membalas pesan pengecekan status pesanan melalui fitur <em>chatbot</em>.</td></tr>
+</table>
+<hr>
+<h4>B. Deskripsi <em>Use Case</em></h4>
+<p>Penjabaran singkat mengenai fungsi dari masing-masing <em>use case</em> pada sistem disajikan pada Tabel 3.2 berikut:</p>
+<p class="table-caption"><strong>Tabel 3.2 Deskripsi Fungsional <em>Use Case</em> Sistem</strong></p>
+<table>
+<tr><th><strong>Kode</strong></th><th><strong>Nama Use Case</strong></th><th><strong>Aktor Terlibat</strong></th><th><strong>Deskripsi Singkat</strong></th></tr>
+<tr><td class="center"><strong>UC-1</strong></td><td class="left"><strong>Login &amp; Otentikasi Hak Akses (RBAC)</strong></td><td class="left">Admin Toko, Pemilik Toko</td><td>Proses masuk ke sistem menggunakan email dan kata sandi untuk memisahkan halaman kerja Admin dan Pemilik Toko agar data operasional dan laporan keuangan tetap aman.</td></tr>
+<tr><td class="center"><strong>UC-2</strong></td><td class="left"><strong>Menjelajahi Katalog &amp; Detail Produk</strong></td><td class="left">Pelanggan</td><td>Fitur bagi pelanggan untuk melihat daftar produk sablon dan percetakan, mencari produk, menyaring berdasarkan kategori, serta melihat deskripsi bahan dan ketersediaan stok.</td></tr>
+<tr><td class="center"><strong>UC-3</strong></td><td class="left"><strong>Simulasi Harga &amp; Diskon Grosir</strong> <em>(Extend UC-2)</em></td><td class="left">Pelanggan</td><td>Fitur kalkulator harga otomatis pada halaman detail produk yang langsung menghitung total biaya dan potongan diskon grosir (5%, 10%, dan 15%) sesuai jumlah pesanan.</td></tr>
+<tr><td class="center"><strong>UC-4</strong></td><td class="left"><strong>Kelola Keranjang &amp; Unggah Desain Custom</strong></td><td class="left">Pelanggan</td><td>Proses menyimpan sementara produk pilihan ke keranjang belanja, mengubah jumlah item, mengunggah file desain cetak milik pelanggan, atau meminta bantuan desain toko.</td></tr>
+<tr><td class="center"><strong>UC-5</strong></td><td class="left"><strong>Transaksi Checkout &amp; Pilih Skema Bayar</strong></td><td class="left">Pelanggan</td><td>Proses pengisian identitas pemesan (nama, nomor WhatsApp, dan alamat) serta pemilihan metode pembayaran (<em>Transfer Bank</em> dengan opsi DP 50% atau Lunas 100%, maupun <em>Tunai di Kasir</em>) hingga terbit nomor pesanan unik.</td></tr>
+<tr><td class="center"><strong>UC-6</strong></td><td class="left"><strong>Pelacakan Pesanan Real-Time</strong></td><td class="left">Pelanggan</td><td>Fitur bagi pelanggan untuk memantau status pembayaran dan tahapan pengerjaan pesanan (mulai dari desain, proses sablon, <em>finishing</em>, hingga siap diambil) menggunakan nomor pesanan atau nomor WhatsApp.</td></tr>
+<tr><td class="center"><strong>UC-7</strong></td><td class="left"><strong>Notifikasi Otomatis &amp; Chatbot WhatsApp</strong></td><td class="left">Pelanggan, Gateway WhatsApp</td><td>Fitur pengiriman nota dan pembaruan status pengerjaan secara otomatis ke WhatsApp pelanggan saat <em>checkout</em> (UC-5) atau saat status produksi diubah admin (UC-8B), serta balasan otomatis <em>chatbot</em> saat pelanggan menanyakan status via WhatsApp.</td></tr>
+<tr><td class="center"><strong>UC-8A</strong></td><td class="left"><strong>Kelola Master Kategori, Produk, Pelanggan &amp; HPP</strong></td><td class="left">Admin Toko</td><td>Proses pengelolaan data induk sistem oleh admin, mencakup tambah, ubah, dan hapus data kategori, katalog produk beserta gambar, data pelanggan, serta catatan modal bahan dan jasa desain (HPP).</td></tr>
+<tr><td class="center"><strong>UC-8B</strong></td><td class="left"><strong>Konfirmasi Bayar, Update 6 Fase &amp; Cetak Nota</strong></td><td class="left">Admin Toko</td><td>Proses kerja kasir untuk memeriksa bukti transfer pelanggan, mengonfirmasi pembayaran, memperbarui 6 tahapan status produksi <em>workshop</em>, serta mencetak lembar nota fisik pesanan.</td></tr>
+<tr><td class="center"><strong>UC-9A</strong></td><td class="left"><strong>Rekap &amp; Cetak Laporan Penjualan Kasir</strong></td><td class="left">Admin Toko</td><td>Fitur bagi admin untuk melihat, menyaring berdasarkan periode tanggal atau metode pembayaran, dan mencetak laporan rekapitulasi penjualan harian kasir.</td></tr>
+<tr><td class="center"><strong>UC-9B</strong></td><td class="left"><strong>Dashboard Analitik Omzet &amp; Arus Kas Eksekutif</strong></td><td class="left">Pemilik Toko</td><td>Halaman ringkasan keuangan bagi pemilik toko untuk memantau total pendapatan, pertumbuhan penjualan bulanan, rata-rata nilai transaksi, produk terlaris, dan rasio kas tunai dibanding transfer.</td></tr>
+<tr><td class="center"><strong>UC-9C</strong></td><td class="left"><strong>Penyesuaian HPP &amp; Cetak Rekap Owner</strong> <em>(Extend UC-9B)</em></td><td class="left">Pemilik Toko</td><td>Fitur tambahan pada <em>dashboard</em> pemilik toko untuk memperbarui rincian modal biaya bahan atau jasa desain produk serta mencetak laporan keuangan resmi usaha.</td></tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Use Case Diagram, Penjelasan Aktor &amp; Deskripsi - CV Hari Dua Putra</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.5; color: #000; max-width: 950px; margin: 30px auto; padding: 0 30px; }
+        h1 { font-size: 16pt; font-weight: bold; text-align: center; margin-bottom: 5px; text-transform: uppercase; }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 22px; margin-bottom: 10px; }
+        h3 { font-size: 12.5pt; font-weight: bold; margin-top: 16px; margin-bottom: 8px; }
+        p { text-align: justify; margin: 8px 0; text-indent: 0.5in; }
+        p.no-indent { text-indent: 0; }
+        p.table-caption { text-align: center; font-weight: bold; margin-top: 20px; margin-bottom: 8px; text-indent: 0; font-size: 12pt; }
+        table { border-collapse: collapse; width: 100%; margin: 10px 0 25px 0; font-size: 11pt; }
+        th, td { border: 1px solid #000; padding: 6px 10px; vertical-align: top; text-align: justify; }
+        th { background-color: #f2f2f2; font-weight: bold; text-align: center; }
+        td.center { text-align: center; }
+        td.left { text-align: left; }
+        pre { background: #f8f9fa; border: 1px solid #ccc; padding: 12px; font-family: Consolas, monospace; font-size: 10pt; overflow-x: auto; }
+        code { font-family: Consolas, monospace; font-size: 10.5pt; background: #f4f4f4; padding: 1px 4px; border-radius: 3px; }
+        hr { border: 0; border-top: 1px solid #ddd; margin: 25px 0; }
+    </style>
+</head>
+<body>
+<h1>USE CASE DIAGRAM, PENJELASAN AKTOR, DAN DESKRIPSI USE CASE</h1>
+<h2>Sistem Informasi Pemesanan &amp; Manajemen Produksi Percetakan &amp; Sablon</h2>
+<h3>CV Hari Dua Putra</h3>
+<p>Dokumen ini disusun sebagai bagian dokumentasi perancangan sistem (Bab III) dan panduan <strong>Seminar Terbuka</strong>, yang disesuaikan 100% dengan arsitektur <em>routing</em>, <em>controller</em>, dan fitur aktual aplikasi web <strong>CV Hari Dua Putra</strong>.</p>
+<hr>
+<h2>1. Penjelasan Aktor (<em>Actor Definition</em>)</h2>
+<p>Aktor merupakan entitas (pengguna manusia maupun sistem eksternal) yang berinteraksi langsung dengan sistem. Pada Sistem Informasi Pemesanan &amp; Manajemen Produksi CV Hari Dua Putra terdapat <strong>4 (empat) aktor</strong>, yang terdiri atas 3 aktor manusia (<em>primary actors</em>) dan 1 aktor sistem eksternal (<em>secondary actor</em>):</p>
+<p class="table-caption"><strong>Tabel 3.1 Definisi dan Karakteristik Aktor Sistem</strong></p>
+<table>
+<tr><th><strong>No.</strong></th><th><strong>Nama Aktor</strong></th><th><strong>Jenis Aktor</strong></th><th><strong>Hak Akses &amp; Deskripsi Peran</strong></th></tr>
+<tr><td class="center">1</td><td class="left"><strong>Pelanggan (<em>Customer</em>)</strong></td><td class="left">Aktor Utama (<em>Public / Guest</em>)</td><td>Calon pembeli atau konsumen layanan percetakan dan sablon CV Hari Dua Putra. Pelanggan berinteraksi melalui portal publik tanpa perlu registrasi/login (<em>zero-friction</em>). Pelanggan dapat melihat katalog produk, menjalankan kalkulator simulasi harga grosir, mengelola keranjang belanja beserta unggah desain <em>custom</em>, melakukan transaksi <em>checkout</em> (DP 50%, Lunas 100%, atau Tunai), melacak progres pesanan secara <em>real-time</em>, serta berinteraksi dengan chatbot WhatsApp.</td></tr>
+<tr><td class="center">2</td><td class="left"><strong>Admin Toko (<em>Kasir / Operator</em>)</strong></td><td class="left">Aktor Utama (<em>Internal Staff</em>)</td><td>Staf operasional harian workshop dan kasir toko yang memiliki hak akses ke panel <code>/admin/*</code>. Admin bertanggung jawab mengelola data master (kategori, produk, pelanggan, dan HPP modal bahan &amp; jasa desain), memverifikasi foto bukti transfer pelanggan, mengonfirmasi pelunasan kasir, menggeser 6 tahapan status produksi sablon/cetak, mencetak nota fisik, serta melihat rekap penjualan kasir.</td></tr>
+<tr><td class="center">3</td><td class="left"><strong>Pemilik Toko (<em>Owner</em>)</strong></td><td class="left">Aktor Utama (<em>Executive</em>)</td><td>Pimpinan sekaligus pemilik usaha CV Hari Dua Putra yang memiliki otoritas penuh (hak akses <code>/owner/<em></code> maupun <code>/admin/</em></code>). Pemilik bertugas memantau analitik finansial eksekutif secara <em>real-time</em> (omzet harian/bulanan/tahunan, persentase pertumbuhan, <em>Average Order Value</em>, dan rasio arus kas tunai vs transfer), menyesuaikan HPP produk, memantau produk terlaris, serta mencetak laporan keuangan formal.</td></tr>
+<tr><td class="center">4</td><td class="left"><strong>Gateway WhatsApp (<em>Fonnte API</em>)</strong></td><td class="left">Aktor Pendukung (<em>External System</em>)</td><td>Sistem layanan pihak ketiga berbasis API yang terhubung dengan Laravel melalui HTTP Request dan <em>Webhook</em> (<code>/fonnte/webhook</code>). Aktor ini bertugas menerima pemicu (<em>trigger</em>) dari sistem untuk mengirimkan nota digital dan notifikasi perubahan progres pengerjaan ke WhatsApp pelanggan secara otomatis, serta meneruskan pesan masuk pelanggan ke <em>controller</em> chatbot untuk dibalas secara instan.</td></tr>
+</table>
+<hr>
+<h2>2. Pratinjau Use Case Diagram</h2>
+<pre><code>flowchart LR
+    Cust((Pelanggan))
+    WA((Gateway WhatsApp&lt;br&gt;Fonnte))
+    Admin((Admin Toko&lt;br&gt;Kasir))
+    Owner((Pemilik Toko&lt;br&gt;Owner))
+
+    subgraph Sistem[&quot;Sistem Informasi Pemesanan &amp; Manajemen Produksi CV Hari Dua Putra&quot;]
+        UC2([&quot;UC-2: Menjelajahi Katalog &amp; Detail Produk&quot;])
+        UC3([&quot;UC-3: Simulasi Harga &amp; Diskon Grosir&quot;])
+        UC4([&quot;UC-4: Kelola Keranjang &amp; Unggah Desain&quot;])
+        UC5([&quot;UC-5: Transaksi Checkout &amp; Skema Bayar&quot;])
+        UC6([&quot;UC-6: Pelacakan Pesanan Real-Time&quot;])
+        UC7([&quot;UC-7: Notifikasi Otomatis &amp; Chatbot WA&quot;])
+        UC8A([&quot;UC-8A: Kelola Master Data, Stok &amp; HPP&quot;])
+        UC8B([&quot;UC-8B: Konfirmasi Bayar, 6 Fase Produksi &amp; Nota&quot;])
+        UC9A([&quot;UC-9A: Rekap &amp; Cetak Laporan Kasir&quot;])
+        UC1([&quot;UC-1: Login &amp; Otentikasi RBAC&quot;])
+        UC9B([&quot;UC-9B: Dashboard Analitik Omzet &amp; Arus Kas&quot;])
+        UC9C([&quot;UC-9C: Penyesuaian HPP &amp; Cetak Rekap Owner&quot;])
+
+        UC3 -. &quot;&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&quot; .-&gt; UC2
+        UC5 -. &quot;&amp;lt;&amp;lt;include&amp;gt;&amp;gt;&quot; .-&gt; UC7
+        UC8B -. &quot;&amp;lt;&amp;lt;include&amp;gt;&amp;gt;&quot; .-&gt; UC7
+        UC9C -. &quot;&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;&quot; .-&gt; UC9B
+    end
+
+    Cust --- UC2
+    Cust --- UC4
+    Cust --- UC5
+    Cust --- UC6
+    Cust --- UC7
+
+    WA --- UC7
+
+    Admin --- UC8A
+    Admin --- UC8B
+    Admin --- UC9A
+    Admin --- UC1
+
+    Owner --- UC1
+    Owner --- UC9B
+    Owner --- UC9C</code></pre>
+<hr>
+<h2>3. Deskripsi Rinci Setiap Use Case (<em>Use Case Specification</em>)</h2>
+<p>Berikut adalah deskripsi lengkap untuk masing-masing <em>Use Case</em> yang tergambar pada diagram di atas:</p>
+<p class="table-caption"><strong>Tabel 3.2 Deskripsi Use Case Sistem Informasi CV Hari Dua Putra</strong></p>
+<table>
+<tr><th><strong>Kode</strong></th><th><strong>Nama Use Case</strong></th><th><strong>Aktor Terlibat</strong></th><th><strong>Deskripsi &amp; Skenario Fungsional</strong></th></tr>
+<tr><td class="center"><strong>UC-1</strong></td><td class="left"><strong>Login &amp; Otentikasi Hak Akses Pengguna (RBAC)</strong></td><td class="left">Admin Toko, Pemilik Toko</td><td>Proses verifikasi kredensial akun (<code>email</code> &amp; <code>password</code>) pada rute <code>/login</code> menggunakan <em>middleware</em> <code>CheckRole</code>. Jika valid sebagai <code>admin</code>, pengguna diarahkan ke <code>/admin/dashboard</code>; jika <code>owner</code>, diarahkan ke <code>/owner/dashboard</code>. Akses lintas peran diblokir dengan status <strong>403 Forbidden</strong>, dan proses keluar sistem (<code>logout</code>) menghapus sesi aktif secara aman.</td></tr>
+<tr><td class="center"><strong>UC-2</strong></td><td class="left"><strong>Menjelajahi Katalog &amp; Detail Produk</strong></td><td class="left">Pelanggan</td><td>Aktivitas pelanggan dalam menelusuri halaman beranda (<code>/</code>) dan etalase katalog (<code>/katalog</code>), menyaring produk berdasarkan kategori layanan, melakukan pencarian kata kunci (<em>keyword search</em>), mengurutkan tarif harga, serta membuka rincian spesifikasi bahan, foto mockup, dan stok produk pada <code>/katalog/{product}</code>.</td></tr>
+<tr><td class="center"><strong>UC-3</strong></td><td class="left"><strong>Simulasi Harga &amp; Diskon Grosir</strong> <em>(Extend UC-2)</em></td><td class="left">Pelanggan</td><td>Fitur opsional perluasan dari halaman detail produk (<code>&lt;&lt;extend&gt;&gt;</code> UC-2) berupa kalkulator interaktif berbasis JavaScript. Ketika pelanggan memasukkan jumlah pesanan (<em>quantity</em>), sistem otomatis menghitung estimasi total biaya dan menerapkan aturan diskon grosir bertingkat (<strong>5%</strong> untuk &ge; 24 pcs, <strong>10%</strong> untuk &ge; 50 pcs, dan <strong>15%</strong> untuk &ge; 100 pcs) secara instan tanpa <em>reload</em> halaman.</td></tr>
+<tr><td class="center"><strong>UC-4</strong></td><td class="left"><strong>Kelola Keranjang &amp; Unggah Desain Custom</strong></td><td class="left">Pelanggan</td><td>Proses menampung item pesanan sementara ke dalam <em>session</em> keranjang belanja (<code>/keranjang</code>). Pelanggan dapat memilih opsi <strong>Upload Desain Sendiri</strong> (JPG, PNG, PDF, CDR, AI, PSD, ZIP maks 25 MB) atau memilih <strong>Bantuan Desain Toko</strong> disertai teks catatan konsep, serta mengubah kuantitas, menghapus baris item, atau mengosongkan keranjang.</td></tr>
+<tr><td class="center"><strong>UC-5</strong></td><td class="left"><strong>Transaksi Checkout &amp; Pilih Skema Bayar (DP/Lunas)</strong></td><td class="left">Pelanggan, Gateway WA <em>(via include UC-7)</em></td><td>Proses penyelesaian pesanan pada rute <code>/checkout</code> yang dibungkus dalam <code>DB::transaction</code>. Sistem menerima nama, menormalisasi nomor WhatsApp ke format <code>628...</code>, dan menyediakan pilihan metode <strong>Transfer Bank</strong> (skema <strong>DP 50%</strong> atau <strong>Lunas 100%</strong> dengan unggah bukti transfer) maupun <strong>Tunai di Kasir Toko</strong>. Setelah tersimpan, sistem menerbitkan nomor pesanan unik <code>#ORD-YYYYMMDD-XXX</code> dan memicu notifikasi nota via UC-7 (<code>&lt;&lt;include&gt;&gt;</code>).</td></tr>
+<tr><td class="center"><strong>UC-6</strong></td><td class="left"><strong>Pelacakan Pesanan Real-Time (<code>/lacak</code>)</strong></td><td class="left">Pelanggan</td><td>Layanan pelacakan mandiri (<em>self-service tracking</em>) pada rute <code>/lacak</code> dan <code>/riwayat-pesanan</code>. Pelanggan memasukkan Nomor Pesanan atau Nomor WhatsApp untuk melihat status pembayaran terkini, rincian item, serta linimasa visual 6 tahapan pengerjaan produksi secara <em>real-time</em>. Pada halaman ini, pelanggan juga dapat mengunggah bukti transfer susulan jika belum diunggah saat <em>checkout</em>.</td></tr>
+<tr><td class="center"><strong>UC-7</strong></td><td class="left"><strong>Notifikasi Otomatis &amp; Chatbot WhatsApp</strong></td><td class="left">Pelanggan, Gateway WhatsApp Fonnte</td><td>Layanan komunikasi dua arah otomatis berbasis Fonnte API. Pertama (<em>outbound</em>), sistem mengirimkan nota pesanan dan pembaruan status pengerjaan setiap kali terjadi transaksi checkout (UC-5) atau perubahan fase produksi oleh admin (UC-8B). Kedua (<em>inbound webhook</em> <code>/fonnte/webhook</code>), chatbot otomatis membalas pesan WhatsApp pelanggan yang menanyakan status pesanan berdasarkan nomor resi atau kata kunci <code>STATUS</code>.</td></tr>
+<tr><td class="center"><strong>UC-8A</strong></td><td class="left"><strong>Kelola Master Kategori, Produk, Pelanggan &amp; HPP</strong></td><td class="left">Admin Toko</td><td>Pengelolaan data master operasional pada panel admin, meliputi CRUD Kategori (<code>/admin/categories</code> dengan proteksi hapus bila masih berelasi produk), CRUD Produk &amp; gambar mockup (<code>/admin/products</code>), pengelolaan data Pelanggan (<code>/admin/customers</code>), serta pemantauan tabel Harga Pokok Produksi (HPP: biaya bahan pokok dan biaya jasa desain) pada <code>/admin/costs</code>.</td></tr>
+<tr><td class="center"><strong>UC-8B</strong></td><td class="left"><strong>Konfirmasi Bayar, Update 6 Fase Produksi &amp; Cetak Nota</strong></td><td class="left">Admin Toko, Gateway WA <em>(via include UC-7)</em></td><td>Pengelolaan transaksi pesanan aktif pada <code>/admin/orders</code>. Admin memeriksa bukti transfer dan mengklik tombol konfirmasi pembayaran (mencatat stempel waktu &amp; nama kasir). Sistem memberlakukan aturan bisnis yang memblokir proses produksi jika pembayaran transfer belum disahkan kasir. Admin kemudian memperbarui status 6 fase (<em>menunggu_desain &rarr; proses_sablon &rarr; finishing &rarr; siap_diambil &rarr; dikirim &rarr; selesai</em>), mencatat riwayat ke <code>order_status_histories</code>, memicu WA otomatis (<code>&lt;&lt;include&gt;&gt;</code> UC-7), serta mencetak nota/invoice fisik.</td></tr>
+<tr><td class="center"><strong>UC-9A</strong></td><td class="left"><strong>Rekap &amp; Cetak Laporan Penjualan Kasir</strong></td><td class="left">Admin Toko</td><td>Fitur pelaporan operasional pada <code>/admin/reports</code> untuk menyaring riwayat transaksi penjualan berdasarkan rentang tanggal (<em>preset</em> harian/bulanan/tahunan), status pengerjaan, status pelunasan, maupun metode pembayaran, serta mencetak lembar rekapitulasi penjualan toko.</td></tr>
+<tr><td class="center"><strong>UC-9B</strong></td><td class="left"><strong>Dashboard Analitik Omzet &amp; Arus Kas Eksekutif</strong></td><td class="left">Pemilik Toko</td><td>Panel pemantauan strategis khusus Pemilik Toko pada <code>/owner/dashboard</code>. Menyajikan kartu metrik <em>real-time</em> (Total Omzet, Omzet Hari Ini, Bulan Ini, Tahun Ini), persentase pertumbuhan bulanan (<em>MoM Growth Rate</em>), <em>Average Order Value</em> (AOV), grafik tren pendapatan 6 bulan terakhir, pemisahan rasio arus kas (<strong>Transfer Bank vs Tunai Kasir</strong>), serta peringkat produk terlaris.</td></tr>
+<tr><td class="center"><strong>UC-9C</strong></td><td class="left"><strong>Penyesuaian HPP &amp; Cetak Rekap Laporan Keuangan Owner</strong> <em>(Extend UC-9B)</em></td><td class="left">Pemilik Toko</td><td>Fitur lanjutan pada panel eksekutif pemilik (<code>&lt;&lt;extend&gt;&gt;</code> UC-9B) untuk memperbarui komponen modal HPP (biaya bahan baku dan jasa desain) secara langsung dari dashboard melalui <code>/owner/products/{product}/cost</code>, serta mencetak dokumen rekapitulasi laporan keuangan resmi CV Hari Dua Putra.</td></tr>
+</table>
+<hr>
+<h2>4. Penjelasan Relasi Antar Use Case (<code>&lt;&lt;include&gt;&gt;</code> dan <code>&lt;&lt;extend&gt;&gt;</code>)</h2>
+<p class="no-indent" style="margin-left: 20px;">1. <strong>Relasi <code>&lt;&lt;include&gt;&gt;</code> (Ketergantungan Wajib)</strong>:</p>
+<p class="no-indent" style="margin-left: 24px;">&bull; <strong>UC-5 (<code>Checkout</code>) -- &lt;&lt;include&gt;&gt; &rarr; UC-7 (<code>Notifikasi WA</code>)</strong>: Setiap kali transaksi <em>checkout</em> berhasil disimpan ke basis data, sistem secara otomatis memanggil layanan pengiriman nota digital ke WhatsApp pelanggan.</p>
+<p class="no-indent" style="margin-left: 24px;">&bull; <strong>UC-8B (<code>Update Fase Produksi</code>) -- &lt;&lt;include&gt;&gt; &rarr; UC-7 (<code>Notifikasi WA</code>)</strong>: Setiap pembaruan tahapan produksi oleh admin di workshop otomatis memicu pengiriman pesan progres ke WhatsApp pelanggan.</p>
+<p class="no-indent" style="margin-left: 20px;">2. <strong>Relasi <code>&lt;&lt;extend&gt;&gt;</code> (Perluasan Opsional)</strong>:</p>
+<p class="no-indent" style="margin-left: 24px;">&bull; <strong>UC-3 (<code>Simulasi Harga &amp; Diskon Grosir</code>) -- &lt;&lt;extend&gt;&gt; &rarr; UC-2 (<code>Detail Produk</code>)</strong>: Kalkulator simulasi diskon grosir bersifat opsional; pelanggan dapat menggunakannya atau langsung memesan sesuai harga dasar produk.</p>
+<p class="no-indent" style="margin-left: 24px;">&bull; <strong>UC-9C (<code>Penyesuaian HPP &amp; Cetak Rekap Owner</code>) -- &lt;&lt;extend&gt;&gt; &rarr; UC-9B (<code>Dashboard Analitik Owner</code>)</strong>: Aksi penyesuaian modal HPP dan pencetakan laporan resmi merupakan perluasan opsional ketika pemilik toko sedang menganalisis dashboard eksekutif.</p>
+<hr>
+<h2>5. Kode untuk Dilempar ke Draw.io (Pilih Salah Satu Cara)</h2>
+<h3>OPSI 1 (Paling Direkomendasikan): Buka File <code>.drawio</code> Asli — 100% Bisa Diedit Bebas!</h3>
+<p>Kami telah membuatkan file native <strong>draw.io</strong> yang sudah rapi tata letaknya (tanpa garis bertabrakan):</p>
+<p class="no-indent" style="margin-left: 24px;">&bull; Lokasi file: <code>D:\new web\dokumen_seminar\use_case_diagram_cv_hari_dua_putra.drawio</code></p>
+<p class="no-indent" style="margin-left: 24px;">&bull; <strong>Cara pakai</strong>:</p>
+<p class="no-indent" style="margin-left: 20px;">1. Buka website <strong>https://app.diagrams.net/</strong> (draw.io).</p>
+<p class="no-indent" style="margin-left: 20px;">2. Tarik (<em>drag &amp; drop</em>) file <code>use_case_diagram_cv_hari_dua_putra.drawio</code> ke dalam kanvas draw.io (atau klik <strong>File &rarr; Open from &rarr; Device</strong>).</p>
+<p class="no-indent" style="margin-left: 20px;">3. Seluruh simbol aktor (<em>stickman</em>), oval use case, kotak <em>system boundary</em>, serta panah <code>&lt;&lt;include&gt;&gt;</code> dan <code>&lt;&lt;extend&gt;&gt;</code> langsung muncul sebagai bentuk vektor asli yang bisa Anda geser, ubah warna, atau ekspor ke PNG/PDF resolusi tinggi.</p>
+<hr>
+<h3>OPSI 2: Kode PlantUML (Copy-Paste Langsung ke Menu Insert Draw.io)</h3>
+<p>Jika Anda ingin langsung melempar kode teks di dalam editor draw.io:</p>
+<p class="no-indent" style="margin-left: 20px;">1. Buka draw.io &rarr; klik menu <strong>Arrange &rarr; Insert &rarr; Advanced &rarr; PlantUML...</strong></p>
+<p class="no-indent" style="margin-left: 20px;">2. Hapus contoh yang ada, lalu <strong>tempel (paste)</strong> kode berikut dan klik <strong>Insert</strong>:</p>
+<pre><code>@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam roundcorner 10
+
+actor &quot;Pelanggan\n(Customer)&quot; as Cust #DBEAFE
+actor &quot;Gateway WhatsApp\n(Fonnte API)&quot; as WA #DCFCE7
+actor &quot;Admin Toko\n(Kasir / Operator)&quot; as Admin #FEF3C7
+actor &quot;Pemilik Toko\n(Owner)&quot; as Owner #F3E8FF
+
+rectangle &quot;Sistem Informasi Pemesanan &amp; Manajemen Produksi\nPercetakan &amp; Sablon (CV Hari Dua Putra)&quot; {
+    usecase &quot;UC-2: Menjelajahi Katalog\n&amp; Detail Produk&quot; as UC2
+    usecase &quot;UC-3: Simulasi Harga\n&amp; Diskon Grosir&quot; as UC3
+    usecase &quot;UC-4: Kelola Keranjang\n&amp; Unggah Desain Custom&quot; as UC4
+    usecase &quot;UC-5: Transaksi Checkout\n&amp; Pilih Skema Bayar (DP/Lunas)&quot; as UC5
+    usecase &quot;UC-6: Pelacakan Pesanan\nReal-Time (/lacak)&quot; as UC6
+    usecase &quot;UC-7: Notifikasi Otomatis\n&amp; Chatbot WhatsApp&quot; as UC7
+
+    usecase &quot;UC-1: Login &amp; Otentikasi\nHak Akses Pengguna (RBAC)&quot; as UC1
+    usecase &quot;UC-8A: Kelola Master Kategori,\nProduk, Pelanggan &amp; HPP&quot; as UC8A
+    usecase &quot;UC-8B: Konfirmasi Bayar, Update\n6 Fase Produksi &amp; Cetak Nota&quot; as UC8B
+    usecase &quot;UC-9A: Rekap &amp; Cetak Laporan\nPenjualan Kasir&quot; as UC9A
+    usecase &quot;UC-9B: Dashboard Analitik Omzet\n&amp; Arus Kas Eksekutif&quot; as UC9B
+    usecase &quot;UC-9C: Penyesuaian HPP &amp; Cetak\nRekap Laporan Keuangan Owner&quot; as UC9C
+
+    UC3 ..&gt; UC2 : &lt;&lt;extend&gt;&gt;
+    UC5 ..&gt; UC7 : &lt;&lt;include&gt;&gt;
+    UC8B ..&gt; UC7 : &lt;&lt;include&gt;&gt;
+    UC9C ..&gt; UC9B : &lt;&lt;extend&gt;&gt;
+}
+
+Cust -- UC2
+Cust -- UC4
+Cust -- UC5
+Cust -- UC6
+Cust -- UC7
+
+UC7 -- WA
+
+UC8A -- Admin
+UC8B -- Admin
+UC9A -- Admin
+UC1 -- Admin
+
+UC1 -- Owner
+UC9B -- Owner
+UC9C -- Owner
+@enduml</code></pre>
+</body>
+</html>

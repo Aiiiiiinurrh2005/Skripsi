@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>BAB V: KESIMPULAN DAN SARAN - CV HARI DUA PUTRA</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            color: #000;
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 0 30px;
+        }
+        h1 { font-size: 16pt; font-weight: bold; text-align: center; margin-bottom: 5px; text-transform: uppercase; }
+        h2 { font-size: 14pt; font-weight: bold; text-align: center; margin-bottom: 25px; }
+        h3 { font-size: 13pt; font-weight: bold; margin-top: 25px; margin-bottom: 10px; }
+        h4 { font-size: 12pt; font-weight: bold; margin-top: 20px; margin-bottom: 8px; }
+        p { text-align: justify; margin: 8px 0; text-indent: 0.5in; }
+        p.no-indent { text-indent: 0; }
+        p.table-caption { text-align: center; font-weight: bold; margin-top: 20px; margin-bottom: 8px; text-indent: 0; font-size: 12pt; }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 10px 0 25px 0;
+            font-size: 11pt;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 6px 10px;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            text-align: center;
+        }
+        td.center { text-align: center; }
+        ul, ol { margin: 8px 0 12px 20px; padding-left: 20px; }
+        li { margin-bottom: 4px; text-align: justify; }
+        pre { background: #f8f9fa; border: 1px solid #ccc; padding: 12px; font-family: Consolas, monospace; font-size: 10pt; overflow-x: auto; }
+        code { font-family: Consolas, monospace; font-size: 10.5pt; background: #f4f4f4; padding: 2px 4px; border-radius: 3px; }
+        hr { border: 0; border-top: 1px solid #ddd; margin: 25px 0; }
+        .badge-success { color: #006600; font-weight: bold; }
+    </style>
+</head>
+<body>
+<h1>BAB V: KESIMPULAN DAN SARAN</h1>
+<p>Berdasarkan seluruh tahapan penelitian, perancangan arsitektur, implementasi sistem berbasis web menggunakan framework Laravel 11, serta rangkaian pengujian fungsional (<em>black box testing</em>) yang telah dilakukan pada Sistem Informasi Pemesanan dan Manajemen Produksi Percetakan & Sablon <strong>CV Hari Dua Putra</strong>, maka dapat ditarik beberapa kesimpulan penting dan saran-saran konstruktif untuk pengembangan sistem di masa mendatang.</p>
+<hr>
+<h2>5.1 Kesimpulan</h2>
+<p>Berdasarkan rumusan masalah dan tujuan pengembangan sistem yang telah ditetapkan sebelumnya, kesimpulan yang diperoleh dari hasil implementasi dan pengujian sistem adalah sebagai berikut:</p>
+<p class="no-indent" style="margin-left: 20px;">1. <strong>Digitalisasi dan Efisiensi Alur Transaksi Pemesanan</strong>:</p>
+<p class="no-indent" style="margin-left: 20px;">• Sistem informasi berbasis web ini telah berhasil menggantikan mekanisme pencatatan pesanan konvensional (nota kertas dan rekapitulasi chat manual) menjadi sistem terpusat berbasis basis data relasional (<em>MySQL Database</em>).</p>
+<p class="no-indent" style="margin-left: 20px;">• Konsumen dapat menjelajahi etalase katalog produk secara daring, melakukan simulasi perhitungan tarif cetak interaktif berbasis JavaScript lengkap dengan skema diskon grosir kuantitas (5%, 10%, hingga 15%), mengunggah berkas desain <em>custom</em> secara mandiri hingga kapasitas 25 MB, serta memperoleh Nomor Pesanan Unik (<em>Unique Order Number</em>) berformat <code>#ORD-YYYYMMDD-XXX</code> yang mempermudah identifikasi berkas transaksi.</p>
+<p class="no-indent" style="margin-left: 20px;">2. <strong>Transparansi Progres Pengerjaan dan Otomasi Notifikasi WhatsApp Gateway</strong>:</p>
+<p class="no-indent" style="margin-left: 20px;">• Sistem telah berhasil mengintegrasikan modul pelacakan pesanan publik (<em>public order tracking</em>) pada rute <code>/lacak</code> dengan layanan <em>WhatsApp API Gateway</em> (Fonnte).</p>
+<p class="no-indent" style="margin-left: 20px;">• Setiap kali staf operator workshop memperbarui status tahapan produksi (<em>menunggu_desain, antrean_cetak, proses_sablon, finishing, siap_diambil, dikirim,</em> hingga <em>selesai</em>), sistem secara otomatis memicu pengiriman pesan notifikasi WhatsApp resmi langsung ke nomor ponsel pelanggan tanpa membutuhkan biaya pulsa SMS tambahan. Hal ini terbukti efektif memangkas beban kerja staf kasir dalam melayani pertanyaan status pesanan yang berulang dari konsumen.</p>
+<p class="no-indent" style="margin-left: 20px;">3. <strong>Integrasi Struktur Biaya Pokok (HPP) dan Skema Pembayaran Fleksibel</strong>:</p>
+<p class="no-indent" style="margin-left: 20px;">• Penerapan modul manajemen biaya produksi (<code>/admin/costs</code>) memberikan transparansi penuh terhadap rincian Harga Pokok Produksi (HPP), yang memisahkan modal bahan pokok dan ongkos jasa desain per produk.</p>
+<p class="no-indent" style="margin-left: 20px;">• Sistem memfasilitasi fleksibilitas transaksi melalui opsi pembayaran uang muka (DP 50%) maupun pembayaran lunas (100%), dilengkapi mekanisme pengunggahan bukti transfer bank, audit verifikasi pengesahan oleh staf kasir, serta kalkulasi otomatis terhadap sisa piutang tagihan pelunasan yang akurat dan mencegah selisih kas.</p>
+<p class="no-indent" style="margin-left: 20px;">4. <strong>Visibilitas dan Akuntabilitas Finansial bagi Manajemen Pemilik Toko (<em>Owner</em>)</strong>:</p>
+<p class="no-indent" style="margin-left: 20px;">• Dashboard eksekutif pemilik toko (<code>/owner/dashboard</code>) menyediakan laporan analitik finansial secara <em>real-time</em>, mencakup visualisasi grafik pendapatan, rasio arus kas masuk (<em>Cash Flow</em>) antara pembayaran tunai (<em>Cash</em>) dan transfer bank, indikator <em>Average Order Value</em> (AOV), serta rincian komoditas produk terlaris.</p>
+<p class="no-indent" style="margin-left: 20px;">• Fitur ekspor dan cetak laporan penjualan terintegrasi mempermudah pimpinan dalam mengevaluasi kinerja operasional bisnis harian, mingguan, maupun bulanan secara cepat tanpa harus menunggu proses rekapitulasi pembukuan fisik pada akhir bulan.</p>
+<p class="no-indent" style="margin-left: 20px;">5. <strong>Keberhasilan Validitas Fungsional Sistem (<em>Black Box Testing</em>)</strong>:</p>
+<p class="no-indent" style="margin-left: 20px;">• Berdasarkan hasil pengujian fungsional <em>black box</em> yang mencakup 9 <em>Use Case</em> utama (UC-1 sampai UC-9) dengan total <strong>54 skenario uji</strong> (TC-01 sampai TC-54), seluruh skenario pengujian berhasil dieksekusi dengan persentase kesesuaian <strong>100% (Status: Sesuai)</strong>.</p>
+<p class="no-indent" style="margin-left: 20px;">• Pengujian mencakup otentikasi hak akses <em>multi-role</em> (RBAC), navigasi katalog, kalkulator simulasi harga, validasi keranjang belanja, proses <em>checkout</em>, pelacakan <em>real-time</em>, pengiriman notifikasi WhatsApp, operasional kasir/workshop, hingga analitik finansial eksekutif, yang membuktikan bahwa sistem stabil, andal, dan siap dioperasikan dalam lingkungan produksi nyata.</p>
+<hr>
+<h2>5.2 Saran</h2>
+<p>Untuk meningkatkan kinerja, fungsionalitas, dan cakupan operasional Sistem Informasi Pemesanan dan Manajemen Produksi Percetakan & Sablon CV Hari Dua Putra di masa yang akan datang, disarankan beberapa hal sebagai berikut:</p>
+<p class="no-indent" style="margin-left: 20px;">1. <strong>Integrasi Gerbang Pembayaran Otomatis (<em>Payment Gateway Integration</em>)</strong>:</p>
+<p class="no-indent" style="margin-left: 20px;">• Pada sistem saat ini, konfirmasi pembayaran non-tunai (transfer bank) masih memerlukan verifikasi manual oleh kasir melalui peninjauan foto struk bukti transfer.</p>
+<p class="no-indent" style="margin-left: 20px;">• Untuk pengembangan selanjutnya, disarankan mengintegrasikan sistem dengan penyedia <em>Payment Gateway</em> resmi (seperti Midtrans, Xendit, atau Tripay) yang mendukung pembayaran instan via <strong>QRIS Dinamis</strong>, <em>Virtual Account</em>, dan <em>E-Wallet</em>. Melalui mekanisme <em>webhook callback</em>, status pembayaran pesanan dapat langsung tervalidasi secara otomatis tanpa perlu campur tangan manual staf kasir.</p>
+<p class="no-indent" style="margin-left: 20px;">2. <strong>Integrasi API Ekspedisi Logistik (<em>Third-Party Shipping Courier API</em>)</strong>:</p>
+<p class="no-indent" style="margin-left: 20px;">• Sistem saat ini mengakomodasi metode pengambilan langsung di toko (<em>Self-Pickup</em>) dan pengiriman lokal internal.</p>
+<p class="no-indent" style="margin-left: 20px;">• Pengembangan ke depan disarankan mengintegrasikan API logistik ekspedisi pihak ketiga (seperti RajaOngkir API, JNE, J&T, SiCepat, atau Gosend API) guna menghitung tarif ongkos kirim secara otomatis dan dinamis berdasarkan berat paket (<em>volumetric weight</em>) dan kode pos atau kecamatan alamat pemesan.</p>
+<p class="no-indent" style="margin-left: 20px;">3. <strong>Pengembangan Aplikasi Mobile / <em>Progressive Web App</em> (PWA) untuk Teknisi Workshop</strong>:</p>
+<p class="no-indent" style="margin-left: 20px;">• Menyediakan aplikasi mobile khusus (berbasis Android/iOS atau PWA) dengan fitur notifikasi dorong (<em>push notifications</em>) bagi operator mesin sablon dan teknisi cetak di lantai produksi (<em>workshop floor</em>). Hal ini memungkinkan staf lapangan memperbarui status pengerjaan, melampirkan foto hasil pengerjaan sablon, atau melaporkan kendala teknis cetak secara langsung dari perangkat ponsel tanpa harus mengakses komputer kasir utama.</p>
+<p class="no-indent" style="margin-left: 20px;">4. <strong>Modul Manajemen Persediaan Bahan Baku (<em>Inventory & Safety Stock Alert</em>)</strong>:</p>
+<p class="no-indent" style="margin-left: 20px;">• Menambahkan modul manajemen stok bahan baku mentah (seperti stok kaos polos katun berbagai ukuran dan warna, persediaan tinta sablon plastisol, lem perekat, hingga stok gulungan bahan spanduk flexi).</p>
+<p class="no-indent" style="margin-left: 20px;">• Sistem dapat dirancang untuk mengurangi kuantitas stok bahan mentah secara otomatis setiap kali pesanan dikonfirmasi (<em>automated stock deduction</em>), serta memicu notifikasi peringatan dini (<em>reorder point alert</em>) kepada admin saat volume bahan baku telah menyentuh batas aman minimum (<em>safety stock</em>).</p>
+<p class="no-indent" style="margin-left: 20px;">5. <strong>Modul Pengelolaan Hubungan Pelanggan (<em>Customer Relationship Management / CRM</em>)</strong>:</p>
+<p class="no-indent" style="margin-left: 20px;">• Menerapkan fitur program loyalitas pelanggan berupa pengumpulan poin belanja (<em>loyalty reward points</em>), voucer diskon personal, serta modul <em>broadcast promosi tersegmen</em> melalui WhatsApp Gateway Fonnte kepada pelanggan terdaftar menjelang momen-momen puncak pemesanan (seperti kampanye pemilu, tahun ajaran baru sekolah, hari raya, atau agenda perayaan korporat).</p>
+</body>
+</html>

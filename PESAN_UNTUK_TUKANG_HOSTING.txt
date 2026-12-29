@@ -1,0 +1,36 @@
+======================================================================
+PESAN UNTUK TEKNISI / TUKANG HOSTING CV HARI DUA PUTRA
+(Bisa langsung di-copy-paste ke WhatsApp / Chat)
+======================================================================
+
+Halo Mas/Pak, berikut detail untuk web cvhariduaputra.my.id:
+
+Saat ini web sudah online (PHP 8.4), namun saat membuka dashboard pemilik toko (/owner/dashboard) muncul error:
+"Unknown column 'payment_method' in 'where clause'".
+
+Hal ini terjadi karena tabel 'orders' di database hosting belum memiliki kolom migrasi terbaru (payment_method, HPP biaya bahan & desain, serta payment_proof).
+
+Mohon bantuannya untuk 2 hal berikut:
+
+1. UPDATE DATABASE (Pilih salah satu yang paling mudah bagi Mas/Pak):
+   - OPSI A (Lewat Terminal cPanel): 
+     Cukup jalankan perintah:
+     php artisan migrate --force
+
+   - OPSI B (Lewat phpMyAdmin):
+     Import file database terbaru yang saya lampirkan:
+     "database_percetakan_sablon_terbaru.sql"
+     ke dalam database cvhariduaputra_db di phpMyAdmin (drop tabel lama lalu import).
+
+2. HUBUNGKAN GAMBAR MOCKUP PRODUK:
+   Mohon pastikan storage link aktif agar foto mockup produk di katalog muncul:
+   - Cukup jalankan perintah:
+     php artisan storage:link
+   - Atau akses file helper yang sudah ada di web:
+     http://cvhariduaputra.my.id/setup_storage.php
+
+3. PERMISSION FOLDER:
+   Pastikan folder 'storage' dan 'bootstrap/cache' memiliki permission 775 atau 777 agar bisa menyimpan sesi dan upload desain pelanggan.
+
+Terima kasih banyak atas bantuannya Mas/Pak!
+======================================================================

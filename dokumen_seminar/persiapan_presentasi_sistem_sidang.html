@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Persiapan Presentasi & Demo Sistem Skripsi</title>
+<style>
+  body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5; color: #111; max-width: 850px; margin: 24px auto; padding: 0 16px; }
+  h1 { font-size: 16pt; text-align: center; text-transform: uppercase; margin-bottom: 6px; }
+  h2 { font-size: 13pt; border-bottom: 1.5px solid #222; padding-bottom: 3px; margin-top: 22px; }
+  h3 { font-size: 12pt; margin-top: 14px; }
+  .meta { text-align: center; margin-bottom: 20px; font-size: 11pt; }
+  blockquote { background: #f5f5f5; border-left: 4px solid #333; padding: 10px 14px; margin: 12px 0; font-style: italic; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 11pt; }
+  th, td { border: 1px solid #333; padding: 6px 8px; vertical-align: top; text-align: left; }
+  th { background: #eaeaea; font-weight: bold; }
+  code { font-family: Consolas, monospace; font-size: 10.5pt; background: #f0f0f0; padding: 1px 4px; }
+  @media print { body { margin: 0; } }
+</style>
+</head>
+<body>
+<h1>Panduan Persiapan Presentasi &amp; Demo Sistem Skripsi</h1>
+<div class="meta">
+  <strong>Judul:</strong> "Sistem Transaksi dan Pelacakan Status Pesanan Percetakan dan Sablon Berbasis WhatsApp API"<br>
+  <strong>Studi Kasus:</strong> CV Hari Dua Putra (Jombang) &nbsp;|&nbsp; <strong>Metode:</strong> Rapid Application Development (RAD)
+</div>
+
+<h2>1. Pitch Pembukaan (1–2 Menit)</h2>
+<blockquote>
+  "Assalamu'alaikum warahmatullahi wabarakatuh. Yang terhormat Bapak/Ibu Dosen Penguji. Saya akan mempresentasikan sistem skripsi saya yang berjudul <strong>Sistem Transaksi dan Pelacakan Status Pesanan Percetakan dan Sablon Berbasis WhatsApp API</strong> pada studi kasus <strong>CV Hari Dua Putra</strong>.<br><br>
+  Selama ini, pemesanan di CV Hari Dua Putra masih manual—pelanggan harus datang atau chat satu per satu, perhitungan harga grosir rawan salah, bukti bayar tercecer, dan pelanggan tidak bisa memantau progres pengerjaan.<br><br>
+  Saya membangun sistem berbasis web menggunakan <strong>Laravel</strong> dan metode <strong>Rapid Application Development (RAD)</strong> yang terintegrasi dengan <strong>WhatsApp Gateway (Fonnte API)</strong>. Sistem melayani 3 aktor utama: <strong>Pelanggan</strong> (tanpa login agar praktis), <strong>Admin Toko/Kasir</strong> (kelola pesanan &amp; 6 fase produksi), dan <strong>Pemilik Toko/Owner</strong> (omzet, HPP, dan laporan keuangan). Setiap perubahan status otomatis mengirim notifikasi WhatsApp ke pelanggan secara real-time."
+</blockquote>
+
+<h2>2. Metode Pengembangan: RAD (4 Tahapan)</h2>
+<ul>
+  <li><strong>Alasan Memilih RAD dibanding Waterfall:</strong> Kebutuhan toko sangat dinamis (aturan DP 50%, diskon grosir bertingkat, 6 fase produksi, format pesan WA). RAD memungkinkan pembuatan prototipe cepat yang langsung diuji oleh Admin &amp; Owner sehingga revisi dilakukan saat proses berjalan.</li>
+  <li><strong>4 Tahapan RAD dalam Skripsi:</strong>
+    <ol>
+      <li><strong>Requirements Planning:</strong> Wawancara Owner &amp; Admin; merumuskan kebutuhan katalog grosir, upload desain (maks. 25 MB), DP 50%/Lunas, 6 fase produksi, dan WA API.</li>
+      <li><strong>User Design:</strong> Merancang Use Case (12 UC), Activity, Sequence, Class Diagram, ERD/Basis Data (15 tabel), dan UI yang disepakati pengguna.</li>
+      <li><strong>Construction:</strong> Pengkodean Laravel (MVC), MySQL, dan Fonnte API dengan iterasi cepat (termasuk chatbot cek resi WA dan penyesuaian HPP).</li>
+      <li><strong>Cutover:</strong> Pengujian Black-Box (54 skenario uji, 100% Sesuai), migrasi data master, dan pelatihan Admin &amp; Owner.</li>
+    </ol>
+  </li>
+</ul>
+
+<h2>3. Arsitektur Sistem &amp; Aktor</h2>
+<table>
+  <thead>
+    <tr><th>Aktor</th><th>Akses</th><th>Fitur &amp; Peran Utama</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Pelanggan</strong></td><td>Publik (Tanpa Login)</td><td>Katalog, simulasi diskon grosir, keranjang &amp; upload desain (maks. 25 MB), checkout (DP 50% / Lunas 100% / Cash), lacak real-time di <code>/lacak</code>, notifikasi &amp; chatbot WA.</td></tr>
+    <tr><td><strong>Admin Toko</strong></td><td>Login (<code>/admin/dashboard</code>)</td><td>Konfirmasi bayar, update 6 fase produksi, kelola master data, cetak nota, rekap laporan penjualan kasir.</td></tr>
+    <tr><td><strong>Pemilik Toko (Owner)</strong></td><td>Login (<code>/owner/dashboard</code>)</td><td>Dashboard eksekutif (omzet, MoM growth, AOV, Transfer vs Cash, produk terlaris), update HPP, cetak laporan keuangan.</td></tr>
+    <tr><td><strong>Gateway WhatsApp (Fonnte)</strong></td><td>API Eksternal</td><td>Kirim notifikasi otomatis saat checkout &amp; perubahan fase produksi, serta webhook chatbot cek status.</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Alur Live Demo Saat Sidang</h2>
+<ol>
+  <li><strong>Pelanggan:</strong> Buka <code>/katalog</code> &rarr; pilih produk &rarr; tambah qty untuk tunjukkan diskon grosir &rarr; upload desain &rarr; <code>/checkout</code> (isi WA, pilih DP 50%) &rarr; tunjukkan kode <code>ORD-YYYYMMDD-XXX</code> dan <strong>WA Invoice masuk</strong>.</li>
+  <li><strong>Admin:</strong> Login &rarr; konfirmasi pembayaran DP &rarr; ubah fase produksi (misal ke <em>Proses Desain</em>) &rarr; tunjukkan <strong>WA progres otomatis masuk</strong> &rarr; tunjukkan Cetak Nota.</li>
+  <li><strong>Pelacakan:</strong> Buka <code>/lacak</code> &rarr; cari nomor <code>ORD-...</code> atau nomor WA &rarr; tunjukkan timeline status real-time.</li>
+  <li><strong>Owner:</strong> Login &rarr; buka <code>/owner/dashboard</code> &rarr; tunjukkan ringkasan omzet, AOV, update HPP, dan cetak laporan keuangan.</li>
+</ol>
+
+<h2>5. Ringkasan Database (15 Tabel) &amp; 7 Tab Coding VS Code</h2>
+<p><strong>15 Tabel Database:</strong> Terdiri dari <strong>7 Tabel Bisnis Utama</strong> (<code>users</code>, <code>categories</code>, <code>products</code>, <code>customers</code>, <code>orders</code>, <code>order_items</code>, <code>order_status_logs</code>) dan <strong>8 Tabel Infrastruktur Laravel</strong> (<code>migrations</code>, <code>sessions</code>, <code>cache</code>, <code>cache_locks</code>, <code>jobs</code>, <code>job_batches</code>, <code>failed_jobs</code>, <code>password_reset_tokens</code>).</p>
+<p><strong>7 Tab Coding Penting di VS Code:</strong> <code>routes/web.php</code>, <code>CheckRole.php</code>, <code>CheckoutController.php</code>, <code>OrderController.php</code>, <code>OrderStatusUpdated.php</code> + <code>SendWhatsAppNotification.php</code>, <code>WhatsAppService.php</code>, dan <code>OwnerDashboardController.php</code>.</p>
+
+<h2>6. Top Pertanyaan Penguji &amp; Jawaban Singkat</h2>
+<ol>
+  <li><strong>Kenapa pelanggan tidak perlu login?</strong> Konsep <em>zero-friction</em> agar pelanggan langsung bisa pesan tanpa ribet registrasi; identitas tetap tercatat via nomor WA (<code>628...</code>) dan pelacakan di <code>/lacak</code>.</li>
+  <li><strong>Apakah pesanan belum bayar bisa langsung diproduksi?</strong> Tidak. <code>OrderController</code> memvalidasi pembayaran minimal DP 50% harus dikonfirmasi Admin sebelum masuk fase produksi.</li>
+  <li><strong>Bagaimana cara kerja WA otomatis?</strong> Pola <em>Event-Listener</em>: perubahan status memicu <code>OrderStatusUpdated::dispatch($order)</code>, lalu <code>SendWhatsAppNotification</code> memanggil <code>WhatsAppService::sendText()</code> ke Fonnte API.</li>
+  <li><strong>Bagaimana keamanan hak aksesnya?</strong> Menggunakan middleware <code>CheckRole</code>; jika Admin mengakses route Owner, sistem menolak dengan <code>abort(403)</code>.</li>
+  <li><strong>Bagaimana hasil pengujiannya?</strong> Black-Box Testing terhadap 9 Use Case (54 skenario uji, TC-01 s.d. TC-54) dengan hasil 100% Sesuai.</li>
+</ol>
+</body>
+</html>

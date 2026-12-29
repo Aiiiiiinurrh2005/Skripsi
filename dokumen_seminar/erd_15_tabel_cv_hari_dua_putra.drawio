@@ -1,0 +1,318 @@
+<mxfile host="app.diagrams.net" modified="2026-12-28T23:50:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="erd-15-tabel" name="ERD Lengkap 15 Tabel - CV Hari Dua Putra">
+    <mxGraphModel dx="1300" dy="1180" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="1150" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Main Title -->
+        <mxCell id="title_main" value="&lt;b&gt;Entity Relationship Diagram (ERD) Lengkap 15 Tabel Database &amp;ldquo;percetakan_sablon&amp;rdquo; (CV Hari Dua Putra)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#1e293b;fontColor=#0f172a;fontSize=12;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="20" y="12" width="1140" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Group A Container -->
+        <mxCell id="grp_a" value="&lt;b&gt;KELOMPOK A: 7 TABEL INTI BISNIS PERCETAKAN, SABLON &amp;amp; PELACAKAN (DESAIN PENELITIAN)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=6;fillColor=#f8fafc;strokeColor=#2563eb;fontColor=#1e3a8a;fontSize=11;strokeWidth=1.5;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="54" width="1140" height="640" as="geometry" />
+        </mxCell>
+
+        <!-- Group B Container -->
+        <mxCell id="grp_b" value="&lt;b&gt;KELOMPOK B: 8 TABEL INFRASTRUKTUR &amp;amp; KEAMANAN BAWAAN FRAMEWORK LARAVEL 11&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=6;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;fontSize=11;strokeWidth=1.5;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="712" width="1140" height="418" as="geometry" />
+        </mxCell>
+
+        <!-- 1. categories -->
+        <mxCell id="tbl_categories" value="&lt;b&gt;1. categories&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="220" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_categories" value="&lt;b&gt;PK  id : BIGINT UNSIGNED&lt;/b&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_categories">
+          <mxGeometry y="28" width="220" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_categories" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#64748b;" vertex="1" parent="tbl_categories">
+          <mxGeometry y="52" width="220" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_categories" value="UK  name : VARCHAR(255)&lt;br&gt;    created_at : TIMESTAMP&lt;br&gt;    updated_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_categories">
+          <mxGeometry y="60" width="220" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- 2. products -->
+        <mxCell id="tbl_products" value="&lt;b&gt;2. products&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="320" y="90" width="255" height="204" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_products" value="&lt;b&gt;PK  id : BIGINT UNSIGNED&lt;/b&gt;&lt;br&gt;&lt;b&gt;FK  category_id : BIGINT UNSIGNED&lt;/b&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_products">
+          <mxGeometry y="28" width="255" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_products" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#64748b;" vertex="1" parent="tbl_products">
+          <mxGeometry y="66" width="255" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_products" value="    name : VARCHAR(255)&lt;br&gt;    description : TEXT&lt;br&gt;    image : VARCHAR(255)&lt;br&gt;    price : DECIMAL(12,2)&lt;br&gt;    material_cost : DECIMAL(12,2)&lt;br&gt;    design_fee : DECIMAL(12,2)&lt;br&gt;    stock : INT&lt;br&gt;    created_at / updated_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_products">
+          <mxGeometry y="74" width="255" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- 3. order_items -->
+        <mxCell id="tbl_order_items" value="&lt;b&gt;3. order_items&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="320" y="345" width="255" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_order_items" value="&lt;b&gt;PK  id : BIGINT UNSIGNED&lt;/b&gt;&lt;br&gt;&lt;b&gt;FK  order_id : BIGINT UNSIGNED&lt;/b&gt;&lt;br&gt;&lt;b&gt;FK  product_id : BIGINT UNSIGNED&lt;/b&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_order_items">
+          <mxGeometry y="28" width="255" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_order_items" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#64748b;" vertex="1" parent="tbl_order_items">
+          <mxGeometry y="81" width="255" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_order_items" value="    quantity : INT&lt;br&gt;    specification : TEXT&lt;br&gt;    design_file : VARCHAR(255)&lt;br&gt;    price : DECIMAL(12,2)&lt;br&gt;    created_at / updated_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_order_items">
+          <mxGeometry y="89" width="255" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- 4. customers -->
+        <mxCell id="tbl_customers" value="&lt;b&gt;4. customers&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="645" y="90" width="255" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_customers" value="&lt;b&gt;PK  id : BIGINT UNSIGNED&lt;/b&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_customers">
+          <mxGeometry y="28" width="255" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_customers" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#64748b;" vertex="1" parent="tbl_customers">
+          <mxGeometry y="52" width="255" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_customers" value="    name : VARCHAR(255)&lt;br&gt;UK  whatsapp : VARCHAR(255)&lt;br&gt;    address : VARCHAR(255)&lt;br&gt;    created_at / updated_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_customers">
+          <mxGeometry y="60" width="255" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- 5. orders -->
+        <mxCell id="tbl_orders" value="&lt;b&gt;5. orders&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="645" y="260" width="265" height="246" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_orders" value="&lt;b&gt;PK  id : BIGINT UNSIGNED&lt;/b&gt;&lt;br&gt;&lt;b&gt;FK  customer_id : BIGINT UNSIGNED&lt;/b&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_orders">
+          <mxGeometry y="28" width="265" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_orders" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#64748b;" vertex="1" parent="tbl_orders">
+          <mxGeometry y="66" width="265" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_orders" value="UK  order_number : VARCHAR(255)&lt;br&gt;    total_amount : DECIMAL(12,2)&lt;br&gt;    status : VARCHAR(50)&lt;br&gt;    payment_status : VARCHAR(50)&lt;br&gt;    payment_method : VARCHAR(50)&lt;br&gt;    payment_type : VARCHAR(50)&lt;br&gt;    dp_amount / remaining_amount : DECIMAL&lt;br&gt;    payment_proof : VARCHAR(255)&lt;br&gt;    payment_confirmed_at : TIMESTAMP&lt;br&gt;    payment_confirmed_by : VARCHAR(100)&lt;br&gt;    created_at / updated_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_orders">
+          <mxGeometry y="74" width="265" height="172" as="geometry" />
+        </mxCell>
+
+        <!-- 6. order_status_histories -->
+        <mxCell id="tbl_histories" value="&lt;b&gt;6. order_status_histories&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="645" y="550" width="265" height="129" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_histories" value="&lt;b&gt;PK  id : BIGINT UNSIGNED&lt;/b&gt;&lt;br&gt;&lt;b&gt;FK  order_id : BIGINT UNSIGNED&lt;/b&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_histories">
+          <mxGeometry y="28" width="265" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_histories" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#64748b;" vertex="1" parent="tbl_histories">
+          <mxGeometry y="66" width="265" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_histories" value="    status : VARCHAR(50)&lt;br&gt;    note : VARCHAR(255)&lt;br&gt;    created_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_histories">
+          <mxGeometry y="74" width="265" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- 7. users -->
+        <mxCell id="tbl_users" value="&lt;b&gt;7. users&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#7e22ce;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="965" y="285" width="180" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_users" value="&lt;b&gt;PK  id : BIGINT UNSIGNED&lt;/b&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_users">
+          <mxGeometry y="28" width="180" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_users" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#64748b;" vertex="1" parent="tbl_users">
+          <mxGeometry y="52" width="180" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_users" value="    name : VARCHAR(255)&lt;br&gt;UK  email : VARCHAR(255)&lt;br&gt;    role : ENUM(admin,owner)&lt;br&gt;    email_verified_at : TIMESTAMP&lt;br&gt;    password : VARCHAR(255)&lt;br&gt;    remember_token : VARCHAR(100)&lt;br&gt;    created_at / updated_at" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_users">
+          <mxGeometry y="60" width="180" height="115" as="geometry" />
+        </mxCell>
+
+        <!-- Group B: 8 Infrastructure Tables (4 cols x 2 rows) -->
+        <!-- 8. cache -->
+        <mxCell id="tbl_cache" value="&lt;b&gt;8. cache&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#475569;fontColor=#0f172a;fontSize=10.5;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="750" width="240" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_cache" value="&lt;b&gt;PK  key : VARCHAR(255)&lt;/b&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_cache">
+          <mxGeometry y="26" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_cache" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#64748b;" vertex="1" parent="tbl_cache">
+          <mxGeometry y="48" width="240" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_cache" value="    value : MEDIUMTEXT&lt;br&gt;IDX expiration : BIGINT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_cache">
+          <mxGeometry y="56" width="240" height="42" as="geometry" />
+        </mxCell>
+
+        <!-- 9. cache_locks -->
+        <mxCell id="tbl_cache_locks" value="&lt;b&gt;9. cache_locks&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#475569;fontColor=#0f172a;fontSize=10.5;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="925" width="240" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_cache_locks" value="&lt;b&gt;PK  key : VARCHAR(255)&lt;/b&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_cache_locks">
+          <mxGeometry y="26" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_cache_locks" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#64748b;" vertex="1" parent="tbl_cache_locks">
+          <mxGeometry y="48" width="240" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_cache_locks" value="    owner : VARCHAR(255)&lt;br&gt;IDX expiration : BIGINT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_cache_locks">
+          <mxGeometry y="56" width="240" height="42" as="geometry" />
+        </mxCell>
+
+        <!-- 10. migrations -->
+        <mxCell id="tbl_migrations" value="&lt;b&gt;10. migrations&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#475569;fontColor=#0f172a;fontSize=10.5;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="320" y="750" width="245" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_migrations" value="&lt;b&gt;PK  id : INT UNSIGNED&lt;/b&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_migrations">
+          <mxGeometry y="26" width="245" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_migrations" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#64748b;" vertex="1" parent="tbl_migrations">
+          <mxGeometry y="48" width="245" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_migrations" value="    migration : VARCHAR(255)&lt;br&gt;    batch : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_migrations">
+          <mxGeometry y="56" width="245" height="42" as="geometry" />
+        </mxCell>
+
+        <!-- 11. job_batches -->
+        <mxCell id="tbl_job_batches" value="&lt;b&gt;11. job_batches&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#475569;fontColor=#0f172a;fontSize=10.5;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="320" y="925" width="245" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_job_batches" value="&lt;b&gt;PK  id : VARCHAR(255)&lt;/b&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_job_batches">
+          <mxGeometry y="26" width="245" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_job_batches" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#64748b;" vertex="1" parent="tbl_job_batches">
+          <mxGeometry y="48" width="245" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_job_batches" value="    name : VARCHAR(255)&lt;br&gt;    total_jobs / pending_jobs : INT&lt;br&gt;    failed_jobs : INT&lt;br&gt;    failed_job_ids : LONGTEXT&lt;br&gt;    options : MEDIUMTEXT&lt;br&gt;    cancelled_at / created_at / finished_at" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_job_batches">
+          <mxGeometry y="56" width="245" height="106" as="geometry" />
+        </mxCell>
+
+        <!-- 12. jobs -->
+        <mxCell id="tbl_jobs" value="&lt;b&gt;12. jobs&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#475569;fontColor=#0f172a;fontSize=10.5;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="605" y="750" width="240" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_jobs" value="&lt;b&gt;PK  id : BIGINT UNSIGNED&lt;/b&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_jobs">
+          <mxGeometry y="26" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_jobs" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#64748b;" vertex="1" parent="tbl_jobs">
+          <mxGeometry y="48" width="240" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_jobs" value="IDX queue : VARCHAR(255)&lt;br&gt;    payload : LONGTEXT&lt;br&gt;    attempts : SMALLINT&lt;br&gt;    reserved_at : INT UNSIGNED&lt;br&gt;    available_at / created_at : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_jobs">
+          <mxGeometry y="56" width="240" height="89" as="geometry" />
+        </mxCell>
+
+        <!-- 13. failed_jobs -->
+        <mxCell id="tbl_failed_jobs" value="&lt;b&gt;13. failed_jobs&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#0f172a;fontSize=10.5;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="605" y="935" width="240" height="162" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_failed_jobs" value="&lt;b&gt;PK  id : BIGINT UNSIGNED&lt;/b&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_failed_jobs">
+          <mxGeometry y="26" width="240" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_failed_jobs" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#64748b;" vertex="1" parent="tbl_failed_jobs">
+          <mxGeometry y="48" width="240" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_failed_jobs" value="UK  uuid : VARCHAR(255)&lt;br&gt;    connection : VARCHAR(255)&lt;br&gt;    queue : VARCHAR(255)&lt;br&gt;    payload : LONGTEXT&lt;br&gt;    exception : LONGTEXT&lt;br&gt;    failed_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_failed_jobs">
+          <mxGeometry y="56" width="240" height="106" as="geometry" />
+        </mxCell>
+
+        <!-- 14. sessions -->
+        <mxCell id="tbl_sessions" value="&lt;b&gt;14. sessions&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#475569;fontColor=#0f172a;fontSize=10.5;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="885" y="750" width="250" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_sessions" value="&lt;b&gt;PK  id : VARCHAR(255)&lt;/b&gt;&lt;br&gt;&lt;b&gt;IDX user_id : BIGINT UNSIGNED NULL&lt;/b&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_sessions">
+          <mxGeometry y="26" width="250" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_sessions" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#64748b;" vertex="1" parent="tbl_sessions">
+          <mxGeometry y="62" width="250" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_sessions" value="    ip_address : VARCHAR(45)&lt;br&gt;    user_agent : TEXT&lt;br&gt;    payload : LONGTEXT (Auth &amp;amp; Cart)&lt;br&gt;IDX last_activity : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_sessions">
+          <mxGeometry y="70" width="250" height="86" as="geometry" />
+        </mxCell>
+
+        <!-- 15. password_reset_tokens -->
+        <mxCell id="tbl_pw_reset" value="&lt;b&gt;15. password_reset_tokens&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#475569;fontColor=#0f172a;fontSize=10.5;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="885" y="950" width="250" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_pw_reset" value="&lt;b&gt;PK  email : VARCHAR(255)&lt;/b&gt;" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_pw_reset">
+          <mxGeometry y="26" width="250" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sep_pw_reset" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;points=[];portConstraint=eastwest;strokeColor=#64748b;" vertex="1" parent="tbl_pw_reset">
+          <mxGeometry y="48" width="250" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_pw_reset" value="    token : VARCHAR(255)&lt;br&gt;    created_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#0f172a;fontSize=9.5;" vertex="1" parent="tbl_pw_reset">
+          <mxGeometry y="56" width="250" height="42" as="geometry" />
+        </mxCell>
+
+        <!-- Relationships -->
+        <!-- categories (1) -> products (0..*) -->
+        <mxCell id="rel_cat_prod" value="memiliki (CASCADE)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=10;endSize=10;strokeColor=#1d4ed8;fontColor=#0f172a;labelBackgroundColor=#ffffff;strokeWidth=1.5;fontSize=9;fontStyle=2;exitX=1;exitY=0.5;entryX=0;entryY=0.25;" edge="1" parent="1" source="tbl_categories" target="tbl_products">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_cat_1" value="1" style="edgeLabel;html=1;fontSize=9.5;fontStyle=1;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="rel_cat_prod"><mxGeometry x="-0.78" y="-12" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+        <mxCell id="lbl_cat_n" value="0..*" style="edgeLabel;html=1;fontSize=9.5;fontStyle=1;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="rel_cat_prod"><mxGeometry x="0.78" y="-12" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+
+        <!-- products (1) -> order_items (0..*) -->
+        <mxCell id="rel_prod_item" value="dipesan dalam (CASCADE)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=10;endSize=10;strokeColor=#1d4ed8;fontColor=#0f172a;labelBackgroundColor=#ffffff;strokeWidth=1.5;fontSize=9;fontStyle=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="tbl_products" target="tbl_order_items">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_prod_1" value="1" style="edgeLabel;html=1;fontSize=9.5;fontStyle=1;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="rel_prod_item"><mxGeometry x="-0.75" y="12" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+        <mxCell id="lbl_prod_n" value="0..*" style="edgeLabel;html=1;fontSize=9.5;fontStyle=1;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="rel_prod_item"><mxGeometry x="0.75" y="12" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+
+        <!-- customers (1) -> orders (0..*) -->
+        <mxCell id="rel_cust_ord" value="melakukan (CASCADE)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=10;endSize=10;strokeColor=#d97706;fontColor=#0f172a;labelBackgroundColor=#ffffff;strokeWidth=1.5;fontSize=9;fontStyle=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="tbl_customers" target="tbl_orders">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_cust_1" value="1" style="edgeLabel;html=1;fontSize=9.5;fontStyle=1;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="rel_cust_ord"><mxGeometry x="-0.75" y="12" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+        <mxCell id="lbl_cust_n" value="0..*" style="edgeLabel;html=1;fontSize=9.5;fontStyle=1;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="rel_cust_ord"><mxGeometry x="0.75" y="12" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+
+        <!-- orders (1) -> order_items (1..*) -->
+        <mxCell id="rel_ord_item" value="memuat (CASCADE)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;startSize=10;endSize=10;strokeColor=#d97706;fontColor=#0f172a;labelBackgroundColor=#ffffff;strokeWidth=1.5;fontSize=9;fontStyle=2;exitX=0;exitY=0.55;entryX=1;entryY=0.5;" edge="1" parent="1" source="tbl_orders" target="tbl_order_items">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_oi_1" value="1" style="edgeLabel;html=1;fontSize=9.5;fontStyle=1;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="rel_ord_item"><mxGeometry x="-0.78" y="-12" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+        <mxCell id="lbl_oi_n" value="1..*" style="edgeLabel;html=1;fontSize=9.5;fontStyle=1;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="rel_ord_item"><mxGeometry x="0.78" y="-12" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+
+        <!-- orders (1) -> order_status_histories (1..*) -->
+        <mxCell id="rel_ord_hist" value="merekam (CASCADE)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;startSize=10;endSize=10;strokeColor=#16a34a;fontColor=#0f172a;labelBackgroundColor=#ffffff;strokeWidth=1.5;fontSize=9;fontStyle=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="tbl_orders" target="tbl_histories">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_oh_1" value="1" style="edgeLabel;html=1;fontSize=9.5;fontStyle=1;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="rel_ord_hist"><mxGeometry x="-0.75" y="12" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+        <mxCell id="lbl_oh_n" value="1..*" style="edgeLabel;html=1;fontSize=9.5;fontStyle=1;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="rel_ord_hist"><mxGeometry x="0.75" y="12" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry></mxCell>
+
+        <!-- users (0..1) .. orders (0..*) -->
+        <mxCell id="rel_usr_ord" value="audit kasir" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=5 4;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=10;endSize=10;strokeColor=#7e22ce;fontColor=#0f172a;labelBackgroundColor=#ffffff;strokeWidth=1.4;fontSize=9;fontStyle=2;exitX=0;exitY=0.5;entryX=1;entryY=0.45;" edge="1" parent="1" source="tbl_users" target="tbl_orders">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- users (0..1) -> sessions (0..*) -->
+        <mxCell id="rel_usr_sess" value="memiliki sesi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=5 4;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=10;endSize=10;strokeColor=#475569;fontColor=#0f172a;labelBackgroundColor=#ffffff;strokeWidth=1.4;fontSize=9;fontStyle=2;exitX=0.3;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="tbl_users" target="tbl_sessions">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1019" y="590" />
+              <mxPoint x="1010" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- users .. password_reset_tokens -->
+        <mxCell id="rel_usr_pw" value="reset sandi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=5 4;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToOne;endFill=0;startSize=10;endSize=10;strokeColor=#475569;fontColor=#0f172a;labelBackgroundColor=#ffffff;strokeWidth=1.3;fontSize=9;fontStyle=2;exitX=1;exitY=0.7;entryX=1;entryY=0.5;" edge="1" parent="1" source="tbl_users" target="tbl_pw_reset">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1152" y="408" />
+              <mxPoint x="1152" y="999" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- cache .. cache_locks -->
+        <mxCell id="rel_cache_lock" value="mengunci proses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=5 4;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToOne;endFill=0;startSize=10;endSize=10;strokeColor=#475569;fontColor=#0f172a;labelBackgroundColor=#ffffff;strokeWidth=1.3;fontSize=9;fontStyle=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="tbl_cache" target="tbl_cache_locks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- jobs .. failed_jobs -->
+        <mxCell id="rel_jobs_fail" value="log gagal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=5 4;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=10;endSize=10;strokeColor=#dc2626;fontColor=#0f172a;labelBackgroundColor=#ffffff;strokeWidth=1.3;fontSize=9;fontStyle=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="tbl_jobs" target="tbl_failed_jobs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- job_batches .. jobs -->
+        <mxCell id="rel_batch_jobs" value="kelompok antrean" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=5 4;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;startSize=10;endSize=10;strokeColor=#475569;fontColor=#0f172a;labelBackgroundColor=#ffffff;strokeWidth=1.3;fontSize=9;fontStyle=2;exitX=1;exitY=0.45;entryX=0;entryY=0.55;" edge="1" parent="1" source="tbl_job_batches" target="tbl_jobs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="582" y="998" />
+              <mxPoint x="582" y="830" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

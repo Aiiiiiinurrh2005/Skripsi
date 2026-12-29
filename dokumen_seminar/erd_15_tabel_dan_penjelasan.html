@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Penjelasan Lengkap 15 Tabel Database - CV Hari Dua Putra</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.5; color: #000; max-width: 920px; margin: 30px auto; padding: 0 25px; }
+        h1 { font-size: 14pt; font-weight: bold; text-align: center; text-transform: uppercase; margin-bottom: 10px; }
+        p { text-align: justify; margin: 8px 0; }
+        p.table-caption { text-align: center; font-style: italic; margin-top: 16px; margin-bottom: 6px; font-size: 11.5pt; }
+        table { border-collapse: collapse; width: 100%; margin: 6px 0 24px 0; font-size: 11pt; }
+        th, td { border: 1px solid #000; padding: 6px 8px; vertical-align: top; text-align: left; }
+        th { background-color: #d9d9d9; font-weight: bold; text-align: center; }
+        td.center { text-align: center; }
+        code { font-family: Consolas, monospace; font-size: 10pt; background: #f4f4f4; padding: 1px 4px; }
+    </style>
+</head>
+<body>
+
+<h1>Penjelasan Struktur 15 Tabel Basis Data <code>percetakan_sablon</code></h1>
+<p>Pada sistem manajemen basis data MySQL / phpMyAdmin, terdapat <strong>15 tabel fisik</strong> (tampak sebagai 15 item pada bilah kiri phpMyAdmin) yang terbagi atas <strong>7 tabel inti bisnis percetakan &amp; pelacakan</strong> serta <strong>8 tabel infrastruktur bawaan framework Laravel 11</strong> sebagaimana dirinci pada Tabel 1 berikut:</p>
+
+<p class="table-caption"><em>Tabel 1 Rincian Keseluruhan 15 Tabel pada Basis Data Sistem</em></p>
+<table>
+    <tr>
+        <th style="width: 5%;">No</th>
+        <th style="width: 19%;">Nama Tabel</th>
+        <th style="width: 13%;">Kelompok</th>
+        <th style="width: 22%;">Kunci Utama (PK / FK / UK)</th>
+        <th>Penjelasan Fungsi &amp; Peran dalam Sistem</th>
+    </tr>
+    <tr>
+        <td class="center">1</td>
+        <td><code>categories</code></td>
+        <td class="center">Inti Bisnis</td>
+        <td><code>PK</code>: <code>id</code><br><code>UK</code>: <code>name</code></td>
+        <td>Menyimpan kategori layanan percetakan dan sablon (Sablon Kaos, Banner &amp; Spanduk, Brosur, Stiker, Buku) untuk pengelompokan katalog produk.</td>
+    </tr>
+    <tr>
+        <td class="center">2</td>
+        <td><code>products</code></td>
+        <td class="center">Inti Bisnis</td>
+        <td><code>PK</code>: <code>id</code><br><code>FK</code>: <code>category_id</code> &rarr; <code>categories(id)</code></td>
+        <td>Menyimpan data master produk katalog, deskripsi, foto <em>mockup</em>, tarif harga jual (<code>price</code>), stok, serta komponen Harga Pokok Produksi (HPP) berupa biaya bahan pokok (<code>material_cost</code>) dan jasa desain (<code>design_fee</code>).</td>
+    </tr>
+    <tr>
+        <td class="center">3</td>
+        <td><code>customers</code></td>
+        <td class="center">Inti Bisnis</td>
+        <td><code>PK</code>: <code>id</code><br><code>UK</code>: <code>whatsapp</code></td>
+        <td>Menyimpan identitas pelanggan pemesan (nama, alamat, dan nomor WhatsApp unik format <code>628...</code>) agar transaksi dan pelacakan dapat dilakukan tanpa wajib login.</td>
+    </tr>
+    <tr>
+        <td class="center">4</td>
+        <td><code>orders</code></td>
+        <td class="center">Inti Bisnis</td>
+        <td><code>PK</code>: <code>id</code><br><code>UK</code>: <code>order_number</code><br><code>FK</code>: <code>customer_id</code> &rarr; <code>customers(id)</code></td>
+        <td>Tabel induk transaksi pesanan: menyimpan nomor resi unik (<code>ORD-YYYYMMDD-XXX</code>), total nominal, status 6 fase pengerjaan, status bayar, metode (<code>transfer</code>/<code>cash</code>), tipe (<code>dp_50</code>/<code>full_100</code>), nominal DP, sisa tagihan, bukti transfer, dan nama kasir pengonfirmasi.</td>
+    </tr>
+    <tr>
+        <td class="center">5</td>
+        <td><code>order_items</code></td>
+        <td class="center">Inti Bisnis</td>
+        <td><code>PK</code>: <code>id</code><br><code>FK</code>: <code>order_id</code> &rarr; <code>orders(id)</code><br><code>FK</code>: <code>product_id</code> &rarr; <code>products(id)</code></td>
+        <td>Menyimpan rincian item produk dalam setiap nomor pesanan, mencakup jumlah pcs (<code>quantity</code>), harga satuan saat transaksi, catatan spesifikasi ukuran/warna, dan path file desain <em>custom</em>.</td>
+    </tr>
+    <tr>
+        <td class="center">6</td>
+        <td><code>order_status_histories</code></td>
+        <td class="center">Inti Bisnis</td>
+        <td><code>PK</code>: <code>id</code><br><code>FK</code>: <code>order_id</code> &rarr; <code>orders(id)</code></td>
+        <td>Menyimpan rekam jejak kronologis (<em>audit trail</em>) setiap perubahan status produksi dan catatan workshop untuk ditampilkan di fitur Lacak Pesanan (<code>/lacak</code>).</td>
+    </tr>
+    <tr>
+        <td class="center">7</td>
+        <td><code>users</code></td>
+        <td class="center">Inti Bisnis</td>
+        <td><code>PK</code>: <code>id</code><br><code>UK</code>: <code>email</code></td>
+        <td>Menyimpan akun pengguna internal beserta hak akses peran (<code>role</code>): <strong>Admin Toko (<code>admin</code>)</strong> dan <strong>Pemilik Toko (<code>owner</code>)</strong>.</td>
+    </tr>
+    <tr>
+        <td class="center">8</td>
+        <td><code>sessions</code></td>
+        <td class="center">Infrastruktur Laravel</td>
+        <td><code>PK</code>: <code>id</code><br><code>IDX</code>: <code>user_id</code>, <code>last_activity</code></td>
+        <td>Menyimpan status sesi login pengguna internal serta menampung keranjang belanja sementara pelanggan sebelum proses <em>checkout</em> (<code>SESSION_DRIVER=database</code>).</td>
+    </tr>
+    <tr>
+        <td class="center">9</td>
+        <td><code>password_reset_tokens</code></td>
+        <td class="center">Infrastruktur Laravel</td>
+        <td><code>PK</code>: <code>email</code></td>
+        <td>Menyimpan kode token keamanan sementara apabila pengguna internal melakukan pengaturan ulang kata sandi (<em>reset password</em>).</td>
+    </tr>
+    <tr>
+        <td class="center">10</td>
+        <td><code>migrations</code></td>
+        <td class="center">Infrastruktur Laravel</td>
+        <td><code>PK</code>: <code>id</code></td>
+        <td>Mencatat riwayat eksekusi versi skema basis data (17 langkah migrasi dalam 8 batch) guna menjaga konsistensi tabel antara lingkungan lokal dan server hosting.</td>
+    </tr>
+    <tr>
+        <td class="center">11</td>
+        <td><code>cache</code></td>
+        <td class="center">Infrastruktur Laravel</td>
+        <td><code>PK</code>: <code>key</code><br><code>IDX</code>: <code>expiration</code></td>
+        <td>Menyimpan salinan data sementara di basis data untuk mempercepat waktu muat aplikasi.</td>
+    </tr>
+    <tr>
+        <td class="center">12</td>
+        <td><code>cache_locks</code></td>
+        <td class="center">Infrastruktur Laravel</td>
+        <td><code>PK</code>: <code>key</code><br><code>IDX</code>: <code>expiration</code></td>
+        <td>Menyimpan penanda penguncian proses atomik agar tidak terjadi konflik saat penulisan <em>cache</em> secara bersamaan.</td>
+    </tr>
+    <tr>
+        <td class="center">13</td>
+        <td><code>jobs</code></td>
+        <td class="center">Infrastruktur Laravel</td>
+        <td><code>PK</code>: <code>id</code><br><code>IDX</code>: <code>queue</code></td>
+        <td>Menampung antrean tugas latar belakang (<em>queue jobs</em>) supaya proses sistem tetap responsif bagi pengguna.</td>
+    </tr>
+    <tr>
+        <td class="center">14</td>
+        <td><code>job_batches</code></td>
+        <td class="center">Infrastruktur Laravel</td>
+        <td><code>PK</code>: <code>id</code></td>
+        <td>Mengelompokkan sekumpulan antrean pekerjaan massal beserta penghitung status selesai atau gagalnya.</td>
+    </tr>
+    <tr>
+        <td class="center">15</td>
+        <td><code>failed_jobs</code></td>
+        <td class="center">Infrastruktur Laravel</td>
+        <td><code>PK</code>: <code>id</code><br><code>UK</code>: <code>uuid</code></td>
+        <td>Mencatat detail pesan galat apabila ada tugas antrean latar belakang yang gagal diproses oleh server.</td>
+    </tr>
+</table>
+
+</body>
+</html>

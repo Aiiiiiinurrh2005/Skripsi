@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Bab III Desain Basis Data - CV Hari Dua Putra</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.5; color: #000; max-width: 850px; margin: 30px auto; padding: 0 25px; }
+        h1 { font-size: 14pt; font-weight: bold; text-align: center; text-transform: uppercase; margin-bottom: 12px; }
+        h2 { font-size: 13pt; font-weight: bold; margin-top: 22px; margin-bottom: 8px; }
+        p { text-align: justify; margin: 8px 0; }
+        p.table-caption { text-align: center; font-style: italic; margin-top: 16px; margin-bottom: 6px; font-size: 11.5pt; }
+        table { border-collapse: collapse; width: 100%; margin: 4px 0 22px 0; font-size: 11pt; }
+        th, td { border: 1px solid #000; padding: 5px 8px; vertical-align: top; text-align: left; }
+        th { background-color: #d9d9d9; font-weight: bold; text-align: center; }
+        td.center { text-align: center; width: 45px; }
+        code { font-family: Consolas, monospace; font-size: 10pt; background: #f4f4f4; padding: 1px 3px; }
+        pre { background: #f8f9fa; border: 1px solid #ccc; padding: 10px; font-family: Consolas, monospace; font-size: 9.5pt; overflow-x: auto; }
+        hr { border: 0; border-top: 1px solid #ddd; margin: 20px 0; }
+    </style>
+</head>
+<body>
+<h1>DESAIN BASIS DATA SISTEM CV HARI DUA PUTRA</h1>
+<p>Dokumen ini disusun untuk kebutuhan <strong>Bab III Perancangan Sistem (Desain Basis Data)</strong> pada skripsi, mencakup rancangan <em>Entity Relationship Diagram</em> (ERD), <em>Logical Record Structure</em> (LRS), tahapan normalisasi (3NF), rincian struktur rancangan tabel sesuai skema migrasi Laravel, serta kode siap lempar ke <strong>draw.io</strong>.</p>
+<hr>
+<h2>1. Pratinjau Desain Basis Data (ERD)</h2>
+<pre><code>
+erDiagram
+    categories ||--o{ products : "1:N mengelompokkan"
+    products ||--o{ order_items : "1:N dipesan_dalam"
+    customers ||--o{ orders : "1:N melakukan"
+    orders ||--|{ order_items : "1:N memuat"
+    orders ||--|{ order_status_histories : "1:N merekam"
+    users |o--o{ sessions : "0..1:N memiliki_sesi"
+    users |o--o{ orders : "0..1:N mengonfirmasi"
+</code></pre>
+<hr>
+<h2>2. Normalisasi dan Keterhubungan Entitas</h2>
+<p>Desain basis data pada Sistem Informasi Pemesanan &amp; Manajemen Produksi Percetakan &amp; Sablon <strong>CV Hari Dua Putra</strong> (<code>percetakan_sablon</code>) telah memenuhi kaidah <strong>Bentuk Normal Ketiga (3NF)</strong>:</p>
+<p style="margin-left: 20px;">1. <strong>Bentuk Normal Pertama (1NF)</strong>: Setiap atribut bernilai atomik (tunggal) dan setiap tabel memiliki <em>Primary Key</em> (<code>id</code>).</p>
+<p style="margin-left: 20px;">2. <strong>Bentuk Normal Kedua (2NF)</strong>: Atribut non-kunci bergantung penuh pada <em>Primary Key</em>. Rincian barang pesanan dipisahkan dari <code>orders</code> ke tabel detail <code>order_items</code>.</p>
+<p style="margin-left: 20px;">3. <strong>Bentuk Normal Ketiga (3NF)</strong>: Menghilangkan ketergantungan transitif; nama dan nomor WhatsApp pelanggan dipisah ke tabel <code>customers</code>, nama kategori ke <code>categories</code>, dan biaya modal HPP disimpan terpusat di tabel <code>products</code>.</p>
+<hr>
+<h2>3. Rancangan Struktur Tabel Basis Data</h2>
+<p>Berikut adalah rancangan struktur seluruh <strong>8 (delapan) tabel utama dan pendukung</strong> pada basis data sistem:</p>
+<p class="table-caption"><em>Tabel 3.15 Rancangan Struktur Tabel <code>users</code></em></p>
+<table>
+<tr><th><strong>No</strong></th><th><strong>Nama Kolom</strong></th><th><strong>Tipe Data &amp; Panjang</strong></th><th><strong>Keterangan / Kunci</strong></th></tr>
+<tr><td class="center">1</td><td><code>id</code></td><td><code>BIGINT UNSIGNED</code></td><td><em>Primary Key</em> (Auto Increment)</td></tr>
+<tr><td class="center">2</td><td><code>name</code></td><td><code>VARCHAR(255)</code></td><td>Nama lengkap pengguna internal</td></tr>
+<tr><td class="center">3</td><td><code>email</code></td><td><code>VARCHAR(255)</code></td><td><em>Unique Key</em>, alamat email untuk <em>login</em></td></tr>
+<tr><td class="center">4</td><td><code>role</code></td><td><code>ENUM('admin','owner')</code></td><td>Hak akses peran (default <code>'admin'</code>)</td></tr>
+<tr><td class="center">5</td><td><code>email_verified_at</code></td><td><code>TIMESTAMP</code></td><td>Waktu verifikasi email (Nullable)</td></tr>
+<tr><td class="center">6</td><td><code>password</code></td><td><code>VARCHAR(255)</code></td><td>Kata sandi terenkripsi (<em>hash</em>)</td></tr>
+<tr><td class="center">7</td><td><code>remember_token</code></td><td><code>VARCHAR(100)</code></td><td>Token sesi <em>remember me</em> (Nullable)</td></tr>
+<tr><td class="center">8</td><td><code>created_at</code> / <code>updated_at</code></td><td><code>TIMESTAMP</code></td><td>Stempel waktu buat dan ubah data (Nullable)</td></tr>
+</table>
+<p class="table-caption"><em>Tabel 3.16 Rancangan Struktur Tabel <code>categories</code></em></p>
+<table>
+<tr><th><strong>No</strong></th><th><strong>Nama Kolom</strong></th><th><strong>Tipe Data &amp; Panjang</strong></th><th><strong>Keterangan / Kunci</strong></th></tr>
+<tr><td class="center">1</td><td><code>id</code></td><td><code>BIGINT UNSIGNED</code></td><td><em>Primary Key</em> (Auto Increment)</td></tr>
+<tr><td class="center">2</td><td><code>name</code></td><td><code>VARCHAR(255)</code></td><td><em>Unique Key</em>, nama kategori layanan cetak/sablon</td></tr>
+<tr><td class="center">3</td><td><code>created_at</code> / <code>updated_at</code></td><td><code>TIMESTAMP</code></td><td>Stempel waktu buat dan ubah data (Nullable)</td></tr>
+</table>
+<p class="table-caption"><em>Tabel 3.17 Rancangan Struktur Tabel <code>customers</code></em></p>
+<table>
+<tr><th><strong>No</strong></th><th><strong>Nama Kolom</strong></th><th><strong>Tipe Data &amp; Panjang</strong></th><th><strong>Keterangan / Kunci</strong></th></tr>
+<tr><td class="center">1</td><td><code>id</code></td><td><code>BIGINT UNSIGNED</code></td><td><em>Primary Key</em> (Auto Increment)</td></tr>
+<tr><td class="center">2</td><td><code>name</code></td><td><code>VARCHAR(255)</code></td><td>Nama lengkap pelanggan</td></tr>
+<tr><td class="center">3</td><td><code>whatsapp</code></td><td><code>VARCHAR(255)</code></td><td><em>Unique Key</em>, nomor WhatsApp standar <code>628...</code></td></tr>
+<tr><td class="center">4</td><td><code>address</code></td><td><code>VARCHAR(255)</code></td><td>Alamat pengiriman atau keterangan toko (Nullable)</td></tr>
+<tr><td class="center">5</td><td><code>created_at</code> / <code>updated_at</code></td><td><code>TIMESTAMP</code></td><td>Stempel waktu buat dan ubah data (Nullable)</td></tr>
+</table>
+<p class="table-caption"><em>Tabel 3.18 Rancangan Struktur Tabel <code>products</code></em></p>
+<table>
+<tr><th><strong>No</strong></th><th><strong>Nama Kolom</strong></th><th><strong>Tipe Data &amp; Panjang</strong></th><th><strong>Keterangan / Kunci</strong></th></tr>
+<tr><td class="center">1</td><td><code>id</code></td><td><code>BIGINT UNSIGNED</code></td><td><em>Primary Key</em> (Auto Increment)</td></tr>
+<tr><td class="center">2</td><td><code>category_id</code></td><td><code>BIGINT UNSIGNED</code></td><td><em>Foreign Key</em> -&gt; <code>categories.id</code> (<code>ON DELETE CASCADE</code>)</td></tr>
+<tr><td class="center">3</td><td><code>name</code></td><td><code>VARCHAR(255)</code></td><td>Nama produk percetakan atau sablon</td></tr>
+<tr><td class="center">4</td><td><code>description</code></td><td><code>TEXT</code></td><td>Deskripsi spesifikasi bahan dan produk (Nullable)</td></tr>
+<tr><td class="center">5</td><td><code>image</code></td><td><code>VARCHAR(255)</code></td><td>Path berkas foto <em>mockup</em> produk (Nullable)</td></tr>
+<tr><td class="center">6</td><td><code>price</code></td><td><code>DECIMAL(12,2)</code></td><td>Harga jual produk per unit (Rp)</td></tr>
+<tr><td class="center">7</td><td><code>material_cost</code></td><td><code>DECIMAL(12,2)</code></td><td>HPP biaya bahan pokok per unit (default <code>0.00</code>)</td></tr>
+<tr><td class="center">8</td><td><code>design_fee</code></td><td><code>DECIMAL(12,2)</code></td><td>HPP biaya jasa desain per unit (default <code>0.00</code>)</td></tr>
+<tr><td class="center">9</td><td><code>stock</code></td><td><code>INT</code></td><td>Jumlah stok bahan tersedia (default <code>0</code>)</td></tr>
+<tr><td class="center">10</td><td><code>created_at</code> / <code>updated_at</code></td><td><code>TIMESTAMP</code></td><td>Stempel waktu buat dan ubah data (Nullable)</td></tr>
+</table>
+<p class="table-caption"><em>Tabel 3.19 Rancangan Struktur Tabel <code>orders</code></em></p>
+<table>
+<tr><th><strong>No</strong></th><th><strong>Nama Kolom</strong></th><th><strong>Tipe Data &amp; Panjang</strong></th><th><strong>Keterangan / Kunci</strong></th></tr>
+<tr><td class="center">1</td><td><code>id</code></td><td><code>BIGINT UNSIGNED</code></td><td><em>Primary Key</em> (Auto Increment)</td></tr>
+<tr><td class="center">2</td><td><code>order_number</code></td><td><code>VARCHAR(255)</code></td><td><em>Unique Key</em>, format resi <code>ORD-YYYYMMDD-XXX</code></td></tr>
+<tr><td class="center">3</td><td><code>customer_id</code></td><td><code>BIGINT UNSIGNED</code></td><td><em>Foreign Key</em> -&gt; <code>customers.id</code> (<code>ON DELETE CASCADE</code>)</td></tr>
+<tr><td class="center">4</td><td><code>total_amount</code></td><td><code>DECIMAL(12,2)</code></td><td>Total nominal belanja pesanan (default <code>0.00</code>)</td></tr>
+<tr><td class="center">5</td><td><code>status</code></td><td><code>VARCHAR(50)</code></td><td>Fase produksi (default <code>'menunggu_desain'</code>)</td></tr>
+<tr><td class="center">6</td><td><code>payment_status</code></td><td><code>VARCHAR(50)</code></td><td>Status pelunasan (default <code>'belum'</code>)</td></tr>
+<tr><td class="center">7</td><td><code>payment_method</code></td><td><code>VARCHAR(50)</code></td><td>Metode pembayaran (<code>'transfer'</code> / <code>'cash'</code>)</td></tr>
+<tr><td class="center">8</td><td><code>payment_type</code></td><td><code>VARCHAR(50)</code></td><td>Skema bayar (<code>'dp_50'</code> / <code>'full_100'</code> / <code>'cash'</code>)</td></tr>
+<tr><td class="center">9</td><td><code>dp_amount</code></td><td><code>DECIMAL(12,2)</code></td><td>Nominal uang muka / terbayar (default <code>0.00</code>)</td></tr>
+<tr><td class="center">10</td><td><code>remaining_amount</code></td><td><code>DECIMAL(12,2)</code></td><td>Sisa tagihan pelunasan (default <code>0.00</code>)</td></tr>
+<tr><td class="center">11</td><td><code>payment_proof</code></td><td><code>VARCHAR(255)</code></td><td>Path foto/PDF bukti transfer (Nullable)</td></tr>
+<tr><td class="center">12</td><td><code>payment_confirmed_at</code></td><td><code>TIMESTAMP</code></td><td>Waktu konfirmasi pembayaran oleh kasir (Nullable)</td></tr>
+<tr><td class="center">13</td><td><code>payment_confirmed_by</code></td><td><code>VARCHAR(100)</code></td><td>Nama staf kasir yang mengonfirmasi (Nullable)</td></tr>
+<tr><td class="center">14</td><td><code>created_at</code> / <code>updated_at</code></td><td><code>TIMESTAMP</code></td><td>Stempel waktu buat dan ubah data (Nullable)</td></tr>
+</table>
+<p class="table-caption"><em>Tabel 3.20 Rancangan Struktur Tabel <code>order_items</code></em></p>
+<table>
+<tr><th><strong>No</strong></th><th><strong>Nama Kolom</strong></th><th><strong>Tipe Data &amp; Panjang</strong></th><th><strong>Keterangan / Kunci</strong></th></tr>
+<tr><td class="center">1</td><td><code>id</code></td><td><code>BIGINT UNSIGNED</code></td><td><em>Primary Key</em> (Auto Increment)</td></tr>
+<tr><td class="center">2</td><td><code>order_id</code></td><td><code>BIGINT UNSIGNED</code></td><td><em>Foreign Key</em> -&gt; <code>orders.id</code> (<code>ON DELETE CASCADE</code>)</td></tr>
+<tr><td class="center">3</td><td><code>product_id</code></td><td><code>BIGINT UNSIGNED</code></td><td><em>Foreign Key</em> -&gt; <code>products.id</code> (<code>ON DELETE CASCADE</code>)</td></tr>
+<tr><td class="center">4</td><td><code>quantity</code></td><td><code>INT</code></td><td>Jumlah kuantitas item dipesan (default <code>1</code>)</td></tr>
+<tr><td class="center">5</td><td><code>specification</code></td><td><code>TEXT</code></td><td>Catatan spesifikasi ukuran/warna/konsep (Nullable)</td></tr>
+<tr><td class="center">6</td><td><code>design_file</code></td><td><code>VARCHAR(255)</code></td><td>Path berkas desain <em>custom</em> pelanggan (Nullable)</td></tr>
+<tr><td class="center">7</td><td><code>price</code></td><td><code>DECIMAL(12,2)</code></td><td>Harga satuan saat transaksi dibuat</td></tr>
+<tr><td class="center">8</td><td><code>created_at</code> / <code>updated_at</code></td><td><code>TIMESTAMP</code></td><td>Stempel waktu buat dan ubah data (Nullable)</td></tr>
+</table>
+<p class="table-caption"><em>Tabel 3.21 Rancangan Struktur Tabel <code>order_status_histories</code></em></p>
+<table>
+<tr><th><strong>No</strong></th><th><strong>Nama Kolom</strong></th><th><strong>Tipe Data &amp; Panjang</strong></th><th><strong>Keterangan / Kunci</strong></th></tr>
+<tr><td class="center">1</td><td><code>id</code></td><td><code>BIGINT UNSIGNED</code></td><td><em>Primary Key</em> (Auto Increment)</td></tr>
+<tr><td class="center">2</td><td><code>order_id</code></td><td><code>BIGINT UNSIGNED</code></td><td><em>Foreign Key</em> -&gt; <code>orders.id</code> (<code>ON DELETE CASCADE</code>)</td></tr>
+<tr><td class="center">3</td><td><code>status</code></td><td><code>VARCHAR(50)</code></td><td>Status fase produksi yang dicatat</td></tr>
+<tr><td class="center">4</td><td><code>note</code></td><td><code>VARCHAR(255)</code></td><td>Catatan riwayat perubahan status (Nullable)</td></tr>
+<tr><td class="center">5</td><td><code>created_at</code></td><td><code>TIMESTAMP</code></td><td>Stempel waktu perubahan (default <code>CURRENT_TIMESTAMP</code>)</td></tr>
+</table>
+<p class="table-caption"><em>Tabel 3.22 Rancangan Struktur Tabel Pendukung <code>sessions</code></em></p>
+<table>
+<tr><th><strong>No</strong></th><th><strong>Nama Kolom</strong></th><th><strong>Tipe Data &amp; Panjang</strong></th><th><strong>Keterangan / Kunci</strong></th></tr>
+<tr><td class="center">1</td><td><code>id</code></td><td><code>VARCHAR(255)</code></td><td><em>Primary Key</em> ID sesi peramban</td></tr>
+<tr><td class="center">2</td><td><code>user_id</code></td><td><code>BIGINT UNSIGNED</code></td><td>Indeks referensi ke <code>users.id</code> (Nullable)</td></tr>
+<tr><td class="center">3</td><td><code>ip_address</code></td><td><code>VARCHAR(45)</code></td><td>Alamat IP pengguna (Nullable)</td></tr>
+<tr><td class="center">4</td><td><code>user_agent</code></td><td><code>TEXT</code></td><td>Identitas peramban perangkat pengguna (Nullable)</td></tr>
+<tr><td class="center">5</td><td><code>payload</code></td><td><code>LONGTEXT</code></td><td>Data sesi autentikasi dan keranjang belanja</td></tr>
+<tr><td class="center">6</td><td><code>last_activity</code></td><td><code>INT</code></td><td>Indeks stempel waktu aktivitas terakhir</td></tr>
+</table>
+<hr>
+<h2>4. Cara Memasukkan Diagram ke Draw.io</h2>
+<h3>OPSI 1 (Paling Direkomendasikan &amp; Bisa Diedit Bebas 2 Tab): File <code>.drawio</code> Asli</h3>
+<p>Kami telah membuatkan file native draw.io berisi <strong>Tab 1: ERD (Notasi Crow's Foot)</strong> dan <strong>Tab 2: Skema Relasi Tabel Fisik (LRS)</strong>:</p>
+<p style="margin-left: 20px;">- Lokasi: <code>D:\new web\dokumen_seminar\desain_basis_data_cv_hari_dua_putra.drawio</code></p>
+<p style="margin-left: 20px;">- Cara pakai: Buka <strong>https://app.diagrams.net/</strong> $\rightarrow$ <strong>File $\rightarrow$ Open from $\rightarrow$ Device...</strong> $\rightarrow$ pilih file di atas.</p>
+<hr>
+<h3>OPSI 2: Kode PlantUML ERD (<code>Arrange -&gt; Insert -&gt; Advanced -&gt; PlantUML...</code>)</h3>
+<pre><code>
+@startuml
+top to bottom direction
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 50
+
+entity "users" as users #F1F5F9 {
+  * **id** : BIGINT &lt;&lt;PK&gt;&gt;
+  --
+  * name : VARCHAR(255)
+  * email : VARCHAR(255) &lt;&lt;UK&gt;&gt;
+  * role : ENUM('admin','owner')
+  email_verified_at : TIMESTAMP
+  * password : VARCHAR(255)
+  remember_token : VARCHAR(100)
+}
+
+entity "sessions" as sessions #F1F5F9 {
+  * **id** : VARCHAR(255) &lt;&lt;PK&gt;&gt;
+  --
+  user_id : BIGINT &lt;&lt;FK&gt;&gt;
+  ip_address : VARCHAR(45)
+  user_agent : TEXT
+  * payload : LONGTEXT
+  * last_activity : INT
+}
+
+entity "categories" as categories #EFF6FF {
+  * **id** : BIGINT &lt;&lt;PK&gt;&gt;
+  --
+  * name : VARCHAR(255) &lt;&lt;UK&gt;&gt;
+  created_at / updated_at : TIMESTAMP
+}
+
+entity "products" as products #EFF6FF {
+  * **id** : BIGINT &lt;&lt;PK&gt;&gt;
+  * category_id : BIGINT &lt;&lt;FK&gt;&gt;
+  --
+  * name : VARCHAR(255)
+  description : TEXT
+  image : VARCHAR(255)
+  * price : DECIMAL(12,2)
+  * material_cost : DECIMAL(12,2)
+  * design_fee : DECIMAL(12,2)
+  * stock : INT
+}
+
+entity "customers" as customers #EFF6FF {
+  * **id** : BIGINT &lt;&lt;PK&gt;&gt;
+  --
+  * name : VARCHAR(255)
+  * whatsapp : VARCHAR(255) &lt;&lt;UK&gt;&gt;
+  address : VARCHAR(255)
+}
+
+entity "orders" as orders #FEF3C7 {
+  * **id** : BIGINT &lt;&lt;PK&gt;&gt;
+  * customer_id : BIGINT &lt;&lt;FK&gt;&gt;
+  --
+  * order_number : VARCHAR(255) &lt;&lt;UK&gt;&gt;
+  * total_amount : DECIMAL(12,2)
+  * status : VARCHAR(50)
+  * payment_status : VARCHAR(50)
+  * payment_method : VARCHAR(50)
+  * payment_type : VARCHAR(50)
+  * dp_amount : DECIMAL(12,2)
+  * remaining_amount : DECIMAL(12,2)
+  payment_proof : VARCHAR(255)
+  payment_confirmed_at : TIMESTAMP
+  payment_confirmed_by : VARCHAR(100)
+}
+
+entity "order_items" as order_items #FEF3C7 {
+  * **id** : BIGINT &lt;&lt;PK&gt;&gt;
+  * order_id : BIGINT &lt;&lt;FK&gt;&gt;
+  * product_id : BIGINT &lt;&lt;FK&gt;&gt;
+  --
+  * quantity : INT
+  specification : TEXT
+  design_file : VARCHAR(255)
+  * price : DECIMAL(12,2)
+}
+
+entity "order_status_histories" as histories #F0FDF4 {
+  * **id** : BIGINT &lt;&lt;PK&gt;&gt;
+  * order_id : BIGINT &lt;&lt;FK&gt;&gt;
+  --
+  * status : VARCHAR(50)
+  note : VARCHAR(255)
+  * created_at : TIMESTAMP
+}
+
+categories ||--o{ products : "memiliki"
+products ||--o{ order_items : "dipesan"
+customers ||--o{ orders : "melakukan"
+orders ||--|{ order_items : "memuat"
+orders ||--|{ histories : "merekam"
+users |o..o{ sessions : "sesi"
+users |o..o{ orders : "audit kasir"
+@enduml
+</code></pre>
+</body></html>

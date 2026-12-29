@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Bab 4.4 Implementasi Basis Data - CV Hari Dua Putra</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            line-height: 1.5;
+            color: #000;
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 0 30px;
+        }
+        h1 { font-size: 16pt; font-weight: bold; text-align: center; margin-bottom: 5px; text-transform: uppercase; }
+        h2 { font-size: 14pt; font-weight: bold; text-align: center; margin-bottom: 25px; }
+        h3 { font-size: 13pt; font-weight: bold; margin-top: 25px; margin-bottom: 10px; }
+        h4 { font-size: 12pt; font-weight: bold; margin-top: 20px; margin-bottom: 8px; }
+        p { text-align: justify; margin: 8px 0; text-indent: 0.5in; }
+        p.no-indent { text-indent: 0; }
+        p.table-caption { text-align: center; font-weight: bold; margin-top: 20px; margin-bottom: 8px; text-indent: 0; font-size: 12pt; }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 10px 0 25px 0;
+            font-size: 11pt;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 6px 10px;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            text-align: center;
+        }
+        td.center { text-align: center; }
+        ul, ol { margin: 8px 0 12px 20px; padding-left: 20px; }
+        li { margin-bottom: 4px; text-align: justify; }
+        pre { background: #f8f9fa; border: 1px solid #ccc; padding: 12px; font-family: Consolas, monospace; font-size: 10pt; overflow-x: auto; }
+        code { font-family: Consolas, monospace; font-size: 10.5pt; background: #f4f4f4; padding: 2px 4px; border-radius: 3px; }
+        hr { border: 0; border-top: 1px solid #ddd; margin: 25px 0; }
+        .badge-success { color: #006600; font-weight: bold; }
+    </style>
+</head>
+<body>
+<h1>BAB IV: PENGUJIAN DAN PEMBAHASAN</h1>
+<h2>4.4 Implementasi Basis Data</h2>
+<p>Implementasi basis data merupakan tahap penerjemahan rancangan konseptual (<em>Entity Relationship Diagram</em>) dan rancangan logis ke dalam skema fisik basis data (<em>Physical Data Model</em>) pada sistem manajemen basis data (<em>Database Management System / DBMS</em>). Basis data pada Sistem Informasi Pemesanan dan Manajemen Produksi Percetakan & Sablon <strong>CV Hari Dua Putra</strong> diimplementasikan menggunakan <strong>MySQL / MariaDB</strong> dengan <em>storage engine</em> <strong>InnoDB</strong> yang mendukung penuh transaksi atomik berstandar <strong>ACID</strong> (<em>Atomicity, Consistency, Isolation, Durability</em>) serta penegakan integritas referensial kunci asing (<em>Foreign Key Constraints</em>).</p>
+<p>Pengelolaan struktur skema tabel dilakukan menggunakan fitur <strong>Laravel Migration System</strong>, yang memungkinkan pelacakan versi skema (<em>schema versioning</em>), otomatisasi pembuatan tabel, penambahan indeks (<em>indexing</em>), serta konsistensi tipe data secara terprogram tanpa manipulasi manual yang rentan kesalahan.</p>
+<hr>
+<h3>4.4.1 Diagram Relasi Antar Tabel (Physical Data Model)</h3>
+<p>Struktur relasi fisik antar tabel yang diimplementasikan pada database <code>percetakan_sablon</code> digambarkan melalui diagram <em>Physical Data Model</em> berikut:</p>
+<pre><code>erDiagram
+    users ||--o{ orders : &quot;confirms_payment (1:N)&quot;
+    categories ||--o{ products : &quot;categorizes (1:N)&quot;
+    customers ||--o{ orders : &quot;places (1:N)&quot;
+    orders ||--|{ order_items : &quot;contains (1:N)&quot;
+    products ||--o{ order_items : &quot;ordered_in (1:N)&quot;
+    orders ||--|{ order_status_histories : &quot;tracks (1:N)&quot;
+
+    users {
+        bigint id PK &quot;Auto Increment&quot;
+        string name &quot;Nama Pengguna&quot;
+        string email UK &quot;Email Unik Login&quot;
+        enum role &quot;admin, owner&quot;
+        timestamp email_verified_at &quot;Verifikasi Email&quot;
+        string password &quot;Bcrypt Hash&quot;
+        string remember_token &quot;Remember Me&quot;
+        timestamp created_at &quot;Waktu Buat&quot;
+        timestamp updated_at &quot;Waktu Ubah&quot;
+    }
+
+    categories {
+        bigint id PK &quot;Auto Increment&quot;
+        string name UK &quot;Nama Kategori Unik&quot;
+        timestamp created_at &quot;Waktu Buat&quot;
+        timestamp updated_at &quot;Waktu Ubah&quot;
+    }
+
+    customers {
+        bigint id PK &quot;Auto Increment&quot;
+        string name &quot;Nama Pelanggan&quot;
+        string whatsapp UK &quot;Nomor WhatsApp Unik (628...)&quot;
+        string address &quot;Alamat Pelanggan&quot;
+        timestamp created_at &quot;Waktu Buat&quot;
+        timestamp updated_at &quot;Waktu Ubah&quot;
+    }
+
+    products {
+        bigint id PK &quot;Auto Increment&quot;
+        bigint category_id FK &quot;Relasi categories.id&quot;
+        string name &quot;Nama Produk&quot;
+        text description &quot;Deskripsi Spesifikasi&quot;
+        string image &quot;Path Foto Mockup&quot;
+        decimal price &quot;Tarif Harga Jual (12,2)&quot;
+        decimal material_cost &quot;HPP Biaya Bahan Pokok (12,2)&quot;
+        decimal design_fee &quot;HPP Biaya Jasa Desain (12,2)&quot;
+        int stock &quot;Kapasitas Stok (Pcs)&quot;
+        timestamp created_at &quot;Waktu Buat&quot;
+        timestamp updated_at &quot;Waktu Ubah&quot;
+    }
+
+    orders {
+        bigint id PK &quot;Auto Increment&quot;
+        string order_number UK &quot;Nomor Pesanan Unik (ORD-YYYYMMDD-XXX)&quot;
+        bigint customer_id FK &quot;Relasi customers.id&quot;
+        decimal total_amount &quot;Total Nilai Transaksi (12,2)&quot;
+        string status &quot;Fase Produksi (menunggu_desain, dll)&quot;
+        string payment_status &quot;Status Bayar (belum, menunggu_konfirmasi, dp, lunas)&quot;
+        string payment_method &quot;Metode Bayar (transfer, cash)&quot;
+        string payment_type &quot;Skema Bayar (dp_50, full_100, cash)&quot;
+        decimal dp_amount &quot;Nominal DP Masuk (12,2)&quot;
+        decimal remaining_amount &quot;Sisa Tagihan Pelunasan (12,2)&quot;
+        string payment_proof &quot;Path Berkas Bukti Transfer&quot;
+        timestamp payment_confirmed_at &quot;Waktu Konfirmasi Kasir&quot;
+        string payment_confirmed_by &quot;Nama Kasir Pemeriksa&quot;
+        timestamp created_at &quot;Waktu Buat&quot;
+        timestamp updated_at &quot;Waktu Ubah&quot;
+    }
+
+    order_items {
+        bigint id PK &quot;Auto Increment&quot;
+        bigint order_id FK &quot;Relasi orders.id (Cascade)&quot;
+        bigint product_id FK &quot;Relasi products.id (Cascade)&quot;
+        int quantity &quot;Jumlah Pesanan&quot;
+        text specification &quot;Catatan Spek Ukuran/Warna&quot;
+        string design_file &quot;Path Berkas Desain Custom&quot;
+        decimal price &quot;Harga Satuan Saat Transaksi (12,2)&quot;
+        timestamp created_at &quot;Waktu Buat&quot;
+        timestamp updated_at &quot;Waktu Ubah&quot;
+    }
+
+    order_status_histories {
+        bigint id PK &quot;Auto Increment&quot;
+        bigint order_id FK &quot;Relasi orders.id (Cascade)&quot;
+        string status &quot;Status Fase Pengerjaan&quot;
+        string note &quot;Catatan Workshop / Tracking&quot;
+        timestamp created_at &quot;Waktu Stempel Perubahan&quot;
+    }</code></pre>
+<hr>
+<h3>4.4.2 Kamus Data Struktur Tabel Fisik (*Data Dictionary*)</h3>
+<p>Berikut adalah perincian kamus data (<em>data dictionary</em>) untuk masing-masing tabel fisik yang diimplementasikan pada sistem:</p>
+<hr>
+<h4>1. Kamus Data Tabel <code>users</code></h4>
+<p>Tabel <code>users</code> berfungsi untuk menyimpan data pengguna internal sistem yang memiliki hak akses (<em>Role-Based Access Control / RBAC</em>) sebagai Admin Workshop maupun Pemilik Toko (<em>Owner</em>).</p>
+<p class="no-indent" style="margin-left: 20px;">• <strong>Primary Key</strong>: <code>id</code></p>
+<p class="no-indent" style="margin-left: 20px;">• <strong>Unique Key</strong>: <code>email</code></p>
+<p class="table-caption"><strong>Tabel 4.10 Struktur Tabel Fisik users</strong></p>
+<table>
+<tr><th><strong>No.</strong></th><th><strong>Nama Field</strong></th><th><strong>Tipe Data</strong></th><th><strong>Null</strong></th><th><strong>Default</strong></th><th><strong>Keterangan</strong></th></tr>
+<tr><td class="center">1</td><td><code>id</code></td><td>BIGINT(20) UNSIGNED</td><td class="center">NO</td><td class="center">Auto Increment</td><td>Kunci primer (*Primary Key*) akun pengguna</td></tr>
+<tr><td class="center">2</td><td><code>name</code></td><td>VARCHAR(255)</td><td class="center">NO</td><td class="center">None</td><td>Nama lengkap pengguna sistem</td></tr>
+<tr><td class="center">3</td><td><code>email</code></td><td>VARCHAR(255)</td><td class="center">NO</td><td class="center">None</td><td>Alamat email unik untuk kredensial login</td></tr>
+<tr><td class="center">4</td><td><code>role</code></td><td>ENUM(&#039;admin&#039;, &#039;owner&#039;)</td><td class="center">NO</td><td class="center">&#039;admin&#039;</td><td>Peran hak akses otorisasi sistem</td></tr>
+<tr><td class="center">5</td><td><code>email_verified_at</code></td><td>TIMESTAMP</td><td class="center">YES</td><td class="center">NULL</td><td>Waktu verifikasi email akun</td></tr>
+<tr><td class="center">6</td><td><code>password</code></td><td>VARCHAR(255)</td><td class="center">NO</td><td class="center">None</td><td>Kata sandi terenkripsi hash *Bcrypt*</td></tr>
+<tr><td class="center">7</td><td><code>remember_token</code></td><td>VARCHAR(100)</td><td class="center">YES</td><td class="center">NULL</td><td>Token sesi *remember me* peramban</td></tr>
+<tr><td class="center">8</td><td><code>created_at</code></td><td>TIMESTAMP</td><td class="center">YES</td><td class="center">NULL</td><td>Waktu pembuatan data akun pengguna</td></tr>
+<tr><td class="center">9</td><td><code>updated_at</code></td><td>TIMESTAMP</td><td class="center">YES</td><td class="center">NULL</td><td>Waktu pembaruan data akun pengguna</td></tr>
+</table>
+<hr>
+<h4>2. Kamus Data Tabel <code>categories</code></h4>
+<p>Tabel <code>categories</code> berfungsi untuk mengelompokkan produk percetakan dan sablon ke dalam kategori layanan resmi (<em>Sablon Kaos & Apparel, Cetak Banner & Spanduk Outdoor, Cetak Brosur & Flyer, Sticker Vinyl & Label, Buku Kalender & Jilid</em>).</p>
+<p class="no-indent" style="margin-left: 20px;">• <strong>Primary Key</strong>: <code>id</code></p>
+<p class="no-indent" style="margin-left: 20px;">• <strong>Unique Key</strong>: <code>name</code></p>
+<p class="table-caption"><strong>Tabel 4.11 Struktur Tabel Fisik categories</strong></p>
+<table>
+<tr><th><strong>No.</strong></th><th><strong>Nama Field</strong></th><th><strong>Tipe Data</strong></th><th><strong>Null</strong></th><th><strong>Default</strong></th><th><strong>Keterangan</strong></th></tr>
+<tr><td class="center">1</td><td><code>id</code></td><td>BIGINT(20) UNSIGNED</td><td class="center">NO</td><td class="center">Auto Increment</td><td>Kunci primer (*Primary Key*) kategori</td></tr>
+<tr><td class="center">2</td><td><code>name</code></td><td>VARCHAR(255)</td><td class="center">NO</td><td class="center">None</td><td>Nama kategori produk percetakan (Unik)</td></tr>
+<tr><td class="center">3</td><td><code>created_at</code></td><td>TIMESTAMP</td><td class="center">YES</td><td class="center">NULL</td><td>Waktu pembuatan data kategori</td></tr>
+<tr><td class="center">4</td><td><code>updated_at</code></td><td>TIMESTAMP</td><td class="center">YES</td><td class="center">NULL</td><td>Waktu pembaruan data kategori</td></tr>
+</table>
+<hr>
+<h4>3. Kamus Data Tabel <code>customers</code></h4>
+<p>Tabel <code>customers</code> berfungsi untuk mencatat identitas pelanggan yang melakukan transaksi pemesanan melalui website atau kasir toko.</p>
+<p class="no-indent" style="margin-left: 20px;">• <strong>Primary Key</strong>: <code>id</code></p>
+<p class="no-indent" style="margin-left: 20px;">• <strong>Unique Key</strong>: <code>whatsapp</code></p>
+<p class="table-caption"><strong>Tabel 4.12 Struktur Tabel Fisik customers</strong></p>
+<table>
+<tr><th><strong>No.</strong></th><th><strong>Nama Field</strong></th><th><strong>Tipe Data</strong></th><th><strong>Null</strong></th><th><strong>Default</strong></th><th><strong>Keterangan</strong></th></tr>
+<tr><td class="center">1</td><td><code>id</code></td><td>BIGINT(20) UNSIGNED</td><td class="center">NO</td><td class="center">Auto Increment</td><td>Kunci primer (*Primary Key*) pelanggan</td></tr>
+<tr><td class="center">2</td><td><code>name</code></td><td>VARCHAR(255)</td><td class="center">NO</td><td class="center">None</td><td>Nama pemesan / konsumen</td></tr>
+<tr><td class="center">3</td><td><code>whatsapp</code></td><td>VARCHAR(255)</td><td class="center">NO</td><td class="center">None</td><td>Nomor WhatsApp unik (format standar <code>628...</code>)</td></tr>
+<tr><td class="center">4</td><td><code>address</code></td><td>VARCHAR(255)</td><td class="center">YES</td><td class="center">NULL</td><td>Alamat pengiriman atau keterangan pengambilan</td></tr>
+<tr><td class="center">5</td><td><code>created_at</code></td><td>TIMESTAMP</td><td class="center">YES</td><td class="center">NULL</td><td>Waktu pendaftaran pertama pelanggan</td></tr>
+<tr><td class="center">6</td><td><code>updated_at</code></td><td>TIMESTAMP</td><td class="center">YES</td><td class="center">NULL</td><td>Waktu pembaruan data pelanggan</td></tr>
+</table>
+<hr>
+<h4>4. Kamus Data Tabel <code>products</code></h4>
+<p>Tabel <code>products</code> menyimpan katalog produk cetak dan sablon yang ditawarkan kepada konsumen, lengkap dengan tarif harga jual, kapasitas stok, serta data Harga Pokok Produksi (HPP) internal yang terdiri dari Biaya Bahan Pokok dan Biaya Jasa Desain.</p>
+<p class="no-indent" style="margin-left: 20px;">• <strong>Primary Key</strong>: <code>id</code></p>
+<p class="no-indent" style="margin-left: 20px;">• <strong>Foreign Key</strong>: <code>category_id</code> mereferensi ke <code>categories(id)</code> ON DELETE CASCADE</p>
+<p class="table-caption"><strong>Tabel 4.13 Struktur Tabel Fisik products</strong></p>
+<table>
+<tr><th><strong>No.</strong></th><th><strong>Nama Field</strong></th><th><strong>Tipe Data</strong></th><th><strong>Null</strong></th><th><strong>Default</strong></th><th><strong>Keterangan</strong></th></tr>
+<tr><td class="center">1</td><td><code>id</code></td><td>BIGINT(20) UNSIGNED</td><td class="center">NO</td><td class="center">Auto Increment</td><td>Kunci primer (*Primary Key*) produk</td></tr>
+<tr><td class="center">2</td><td><code>category_id</code></td><td>BIGINT(20) UNSIGNED</td><td class="center">NO</td><td class="center">None</td><td>Kunci asing (*Foreign Key*) ke tabel <code>categories</code></td></tr>
+<tr><td class="center">3</td><td><code>name</code></td><td>VARCHAR(255)</td><td class="center">NO</td><td class="center">None</td><td>Nama produk percetakan dan sablon</td></tr>
+<tr><td class="center">4</td><td><code>description</code></td><td>TEXT</td><td class="center">YES</td><td class="center">NULL</td><td>Uraian spesifikasi bahan dan keunggulan cetak</td></tr>
+<tr><td class="center">5</td><td><code>image</code></td><td>VARCHAR(255)</td><td class="center">YES</td><td class="center">NULL</td><td>Path relatif berkas gambar mockup katalog</td></tr>
+<tr><td class="center">6</td><td><code>price</code></td><td>DECIMAL(12,2)</td><td class="center">NO</td><td class="center">None</td><td>Tarif harga jual konsumen per satuan (Rp)</td></tr>
+<tr><td class="center">7</td><td><code>material_cost</code></td><td>DECIMAL(12,2)</td><td class="center">NO</td><td class="center">0.00</td><td>HPP internal: Biaya modal bahan pokok per pcs</td></tr>
+<tr><td class="center">8</td><td><code>design_fee</code></td><td>DECIMAL(12,2)</td><td class="center">NO</td><td class="center">0.00</td><td>HPP internal: Biaya ongkos jasa desain per pcs</td></tr>
+<tr><td class="center">9</td><td><code>stock</code></td><td>INT(11)</td><td class="center">NO</td><td class="center">0</td><td>Kapasitas stok bahan baku siap cetak (pcs)</td></tr>
+<tr><td class="center">10</td><td><code>created_at</code></td><td>TIMESTAMP</td><td class="center">YES</td><td class="center">NULL</td><td>Waktu penambahan produk ke katalog</td></tr>
+<tr><td class="center">11</td><td><code>updated_at</code></td><td>TIMESTAMP</td><td class="center">YES</td><td class="center">NULL</td><td>Waktu pembaruan data produk</td></tr>
+</table>
+<hr>
+<h4>5. Kamus Data Tabel <code>orders</code></h4>
+<p>Tabel <code>orders</code> merupakan tabel transaksi utama (<em>master transaction</em>) yang mencatat setiap berkas pesanan, nomor resi unik, total nilai transaksi, skema pembayaran (DP 50% vs Lunas), metode pembayaran (Transfer vs Tunai Kasir), lampiran bukti transfer, nama kasir pemverifikasi, serta fase status pengerjaan pengerjaan sablon.</p>
+<p class="no-indent" style="margin-left: 20px;">• <strong>Primary Key</strong>: <code>id</code></p>
+<p class="no-indent" style="margin-left: 20px;">• <strong>Unique Key</strong>: <code>order_number</code></p>
+<p class="no-indent" style="margin-left: 20px;">• <strong>Foreign Key</strong>: <code>customer_id</code> mereferensi ke <code>customers(id)</code> ON DELETE CASCADE</p>
+<p class="table-caption"><strong>Tabel 4.14 Struktur Tabel Fisik orders</strong></p>
+<table>
+<tr><th><strong>No.</strong></th><th><strong>Nama Field</strong></th><th><strong>Tipe Data</strong></th><th><strong>Null</strong></th><th><strong>Default</strong></th><th><strong>Keterangan</strong></th></tr>
+<tr><td class="center">1</td><td><code>id</code></td><td>BIGINT(20) UNSIGNED</td><td class="center">NO</td><td class="center">Auto Increment</td><td>Kunci primer (*Primary Key*) pesanan</td></tr>
+<tr><td class="center">2</td><td><code>order_number</code></td><td>VARCHAR(255)</td><td class="center">NO</td><td class="center">None</td><td>Nomor unik pesanan (<code>ORD-YYYYMMDD-XXX</code>)</td></tr>
+<tr><td class="center">3</td><td><code>customer_id</code></td><td>BIGINT(20) UNSIGNED</td><td class="center">NO</td><td class="center">None</td><td>Kunci asing (*Foreign Key*) ke tabel <code>customers</code></td></tr>
+<tr><td class="center">4</td><td><code>total_amount</code></td><td>DECIMAL(12,2)</td><td class="center">NO</td><td class="center">0.00</td><td>Total nominal belanja pesanan (Rp)</td></tr>
+<tr><td class="center">5</td><td><code>status</code></td><td>VARCHAR(50)</td><td class="center">NO</td><td class="center">&#039;menunggu_desain&#039;</td><td>Fase pengerjaan (*menunggu_desain, proses_sablon, finishing, siap_diambil, dikirim, selesai*)</td></tr>
+<tr><td class="center">6</td><td><code>payment_status</code></td><td>VARCHAR(50)</td><td class="center">NO</td><td class="center">&#039;belum&#039;</td><td>Status pelunasan (*belum, menunggu_konfirmasi, dp, lunas*)</td></tr>
+<tr><td class="center">7</td><td><code>payment_method</code></td><td>VARCHAR(50)</td><td class="center">NO</td><td class="center">&#039;transfer&#039;</td><td>Metode pembayaran (*transfer, cash*)</td></tr>
+<tr><td class="center">8</td><td><code>payment_type</code></td><td>VARCHAR(50)</td><td class="center">NO</td><td class="center">&#039;dp_50&#039;</td><td>Skema pembayaran (*dp_50, full_100, cash*)</td></tr>
+<tr><td class="center">9</td><td><code>dp_amount</code></td><td>DECIMAL(12,2)</td><td class="center">NO</td><td class="center">0.00</td><td>Nominal uang muka (DP) yang dibayarkan</td></tr>
+<tr><td class="center">10</td><td><code>remaining_amount</code></td><td>DECIMAL(12,2)</td><td class="center">NO</td><td class="center">0.00</td><td>Sisa piutang tagihan yang wajib dilunasi</td></tr>
+<tr><td class="center">11</td><td><code>payment_proof</code></td><td>VARCHAR(255)</td><td class="center">YES</td><td class="center">NULL</td><td>Path berkas foto bukti transfer di storage</td></tr>
+<tr><td class="center">12</td><td><code>payment_confirmed_at</code></td><td>TIMESTAMP</td><td class="center">YES</td><td class="center">NULL</td><td>Stempel waktu pengesahan bukti transfer oleh kasir</td></tr>
+<tr><td class="center">13</td><td><code>payment_confirmed_by</code></td><td>VARCHAR(100)</td><td class="center">YES</td><td class="center">NULL</td><td>Nama staf kasir yang memverifikasi pembayaran</td></tr>
+<tr><td class="center">14</td><td><code>created_at</code></td><td>TIMESTAMP</td><td class="center">YES</td><td class="center">NULL</td><td>Waktu pesanan pertama kali dibuat</td></tr>
+<tr><td class="center">15</td><td><code>updated_at</code></td><td>TIMESTAMP</td><td class="center">YES</td><td class="center">NULL</td><td>Waktu pembaruan status transaksi pesanan</td></tr>
+</table>
+<hr>
+<h4>6. Kamus Data Tabel <code>order_items</code></h4>
+<p>Tabel <code>order_items</code> merupakan tabel rincian transaksi (<em>detail transaction</em>) yang menyimpan item produk yang dipesan dalam satu nomor order, lengkap dengan jumlah pesanan, spesifikasi ukuran/kain, dan file desain custom.</p>
+<p class="no-indent" style="margin-left: 20px;">• <strong>Primary Key</strong>: <code>id</code></p>
+<p class="no-indent" style="margin-left: 20px;">• <strong>Foreign Key 1</strong>: <code>order_id</code> mereferensi ke <code>orders(id)</code> ON DELETE CASCADE</p>
+<p class="no-indent" style="margin-left: 20px;">• <strong>Foreign Key 2</strong>: <code>product_id</code> mereferensi ke <code>products(id)</code> ON DELETE CASCADE</p>
+<p class="table-caption"><strong>Tabel 4.15 Struktur Tabel Fisik order_items</strong></p>
+<table>
+<tr><th><strong>No.</strong></th><th><strong>Nama Field</strong></th><th><strong>Tipe Data</strong></th><th><strong>Null</strong></th><th><strong>Default</strong></th><th><strong>Keterangan</strong></th></tr>
+<tr><td class="center">1</td><td><code>id</code></td><td>BIGINT(20) UNSIGNED</td><td class="center">NO</td><td class="center">Auto Increment</td><td>Kunci primer (*Primary Key*) item pesanan</td></tr>
+<tr><td class="center">2</td><td><code>order_id</code></td><td>BIGINT(20) UNSIGNED</td><td class="center">NO</td><td class="center">None</td><td>Kunci asing (*Foreign Key*) ke tabel <code>orders</code></td></tr>
+<tr><td class="center">3</td><td><code>product_id</code></td><td>BIGINT(20) UNSIGNED</td><td class="center">NO</td><td class="center">None</td><td>Kunci asing (*Foreign Key*) ke tabel <code>products</code></td></tr>
+<tr><td class="center">4</td><td><code>quantity</code></td><td>INT(11)</td><td class="center">NO</td><td class="center">1</td><td>Jumlah kuantitas barang yang dipesan (pcs)</td></tr>
+<tr><td class="center">5</td><td><code>specification</code></td><td>TEXT</td><td class="center">YES</td><td class="center">NULL</td><td>Catatan spesifikasi teknis (ukuran, warna, konsep)</td></tr>
+<tr><td class="center">6</td><td><code>design_file</code></td><td>VARCHAR(255)</td><td class="center">YES</td><td class="center">NULL</td><td>Path berkas desain custom yang diunggah pemesan</td></tr>
+<tr><td class="center">7</td><td><code>price</code></td><td>DECIMAL(12,2)</td><td class="center">NO</td><td class="center">None</td><td>Harga per satuan saat pesanan disepakati (Rp)</td></tr>
+<tr><td class="center">8</td><td><code>created_at</code></td><td>TIMESTAMP</td><td class="center">YES</td><td class="center">NULL</td><td>Waktu pencatatan item pesanan</td></tr>
+<tr><td class="center">9</td><td><code>updated_at</code></td><td>TIMESTAMP</td><td class="center">YES</td><td class="center">NULL</td><td>Waktu pembaruan data item pesanan</td></tr>
+</table>
+<hr>
+<h4>7. Kamus Data Tabel <code>order_status_histories</code></h4>
+<p>Tabel <code>order_status_histories</code> berfungsi sebagai catatan audit (<em>audit trail / status timeline</em>) yang merekam jejak rekam perubahan tahapan produksi dari awal masuk hingga selesai diterima pelanggan.</p>
+<p class="no-indent" style="margin-left: 20px;">• <strong>Primary Key</strong>: <code>id</code></p>
+<p class="no-indent" style="margin-left: 20px;">• <strong>Foreign Key</strong>: <code>order_id</code> mereferensi ke <code>orders(id)</code> ON DELETE CASCADE</p>
+<p class="table-caption"><strong>Tabel 4.16 Struktur Tabel Fisik order_status_histories</strong></p>
+<table>
+<tr><th><strong>No.</strong></th><th><strong>Nama Field</strong></th><th><strong>Tipe Data</strong></th><th><strong>Null</strong></th><th><strong>Default</strong></th><th><strong>Keterangan</strong></th></tr>
+<tr><td class="center">1</td><td><code>id</code></td><td>BIGINT(20) UNSIGNED</td><td class="center">NO</td><td class="center">Auto Increment</td><td>Kunci primer (*Primary Key*) riwayat log</td></tr>
+<tr><td class="center">2</td><td><code>order_id</code></td><td>BIGINT(20) UNSIGNED</td><td class="center">NO</td><td class="center">None</td><td>Kunci asing (*Foreign Key*) ke tabel <code>orders</code></td></tr>
+<tr><td class="center">3</td><td><code>status</code></td><td>VARCHAR(50)</td><td class="center">NO</td><td class="center">None</td><td>Status fase pengerjaan yang dicatat</td></tr>
+<tr><td class="center">4</td><td><code>note</code></td><td>VARCHAR(255)</td><td class="center">YES</td><td class="center">NULL</td><td>Catatan teknis operasional dari staf workshop</td></tr>
+<tr><td class="center">5</td><td><code>created_at</code></td><td>TIMESTAMP</td><td class="center">NO</td><td class="center">CURRENT_TIMESTAMP</td><td>Stempel waktu riwayat status diperbarui</td></tr>
+</table>
+<hr>
+<h4>8. Kamus Data Tabel Pendukung <code>sessions</code></h4>
+<p>Tabel <code>sessions</code> digunakan oleh sistem untuk menyimpan sesi login pengguna internal serta keranjang belanja sementara (<em>shopping cart</em>) pelanggan publik secara aman di basis data (<em>database session driver</em>).</p>
+<p class="no-indent" style="margin-left: 20px;">• <strong>Primary Key</strong>: <code>id</code></p>
+<p class="table-caption"><strong>Tabel 4.17 Struktur Tabel Fisik sessions</strong></p>
+<table>
+<tr><th><strong>No.</strong></th><th><strong>Nama Field</strong></th><th><strong>Tipe Data</strong></th><th><strong>Null</strong></th><th><strong>Default</strong></th><th><strong>Keterangan</strong></th></tr>
+<tr><td class="center">1</td><td><code>id</code></td><td>VARCHAR(255)</td><td class="center">NO</td><td class="center">None</td><td>Kunci primer unik ID sesi peramban</td></tr>
+<tr><td class="center">2</td><td><code>user_id</code></td><td>BIGINT(20) UNSIGNED</td><td class="center">YES</td><td class="center">NULL</td><td>ID user yang login (NULL jika tamu/pelanggan)</td></tr>
+<tr><td class="center">3</td><td><code>ip_address</code></td><td>VARCHAR(45)</td><td class="center">YES</td><td class="center">NULL</td><td>Alamat IP perangkat pengguna</td></tr>
+<tr><td class="center">4</td><td><code>user_agent</code></td><td>TEXT</td><td class="center">YES</td><td class="center">NULL</td><td>Informasi aplikasi browser perangkat pengguna</td></tr>
+<tr><td class="center">5</td><td><code>payload</code></td><td>LONGTEXT</td><td class="center">NO</td><td class="center">None</td><td>Data terenkripsi keranjang belanja dan sesi auth</td></tr>
+<tr><td class="center">6</td><td><code>last_activity</code></td><td>INT(11)</td><td class="center">NO</td><td class="center">None</td><td>Stempel waktu aktivitas terakhir pengguna</td></tr>
+</table>
+<hr>
+<h3>4.4.3 Implementasi Integritas Data &amp; Indeks Referensial</h3>
+<p>Untuk menjaga konsistensi dan kecepatan akses data, implementasi basis data pada sistem ini dilengkapi dengan aturan integritas referensial dan pengindeksan (<em>indexing</em>) sebagai berikut:</p>
+<p class="no-indent" style="margin-left: 20px;">1. <strong>Integritas Relasional Berjenjang (<em>Cascade Deletion</em>)</strong>:</p>
+<p class="no-indent" style="margin-left: 20px;">• Penghapusan sebuah data pada tabel <code>orders</code> secara otomatis akan menghapus seluruh data anak (<em>child records</em>) pada tabel <code>order_items</code> dan tabel <code>order_status_histories</code> melalui aturan <code>ON DELETE CASCADE</code>. Hal ini mencegah munculnya data <em>orphan</em> (rekaman tanpa induk) yang dapat merusak validitas pelaporan finansial.</p>
+<p class="no-indent" style="margin-left: 20px;">2. <strong>Proteksi Integritas Tingkat Aplikasi (<em>Application-Level Referential Protection</em>)</strong>:</p>
+<p class="no-indent" style="margin-left: 20px;">• Pada tabel <code>categories</code>, sistem mencegah penghapusan kategori jika masih terdapat produk aktif yang bernaung di bawah kategori tersebut (<code>CategoryController::destroy</code>).</p>
+<p class="no-indent" style="margin-left: 20px;">3. <strong>Pengindeksan Unik (<em>Unique Indexing</em>)</strong>:</p>
+<p class="no-indent" style="margin-left: 20px;">• <code>orders.order_number</code>: Diindeks secara unik untuk mempercepat pencarian data status pada halaman pelacakan mandiri (<code>/lacak/{orderNumber}</code>).</p>
+<p class="no-indent" style="margin-left: 20px;">• <code>customers.whatsapp</code>: Diindeks unik agar riwayat belanja pelanggan dengan nomor telepon yang sama terakumulasi secara otomatis tanpa membuat duplikasi data pelanggan baru.</p>
+<p class="no-indent" style="margin-left: 20px;">• <code>users.email</code>: Diindeks unik untuk mencegah duplikasi akun pengguna sistem.</p>
+<hr>
+<h3>4.4.4 Implementasi Inisialisasi Data Awal (*Database Seeding*)</h3>
+<p>Inisialisasi data awal dilakukan melalui skrip seeder <code>DatabaseSeeder.php</code> yang mengisi data master awal yang diperlukan agar sistem dapat langsung dioperasikan saat pertama kali diinstal:</p>
+<p class="no-indent" style="margin-left: 20px;">1. <strong>Akun Pengguna Default</strong>:</p>
+<p class="no-indent" style="margin-left: 20px;">• Akun Admin Workshop: <code>admin@cvhari.dua</code> (Password terenkripsi: <code>password</code>, Role: <code>admin</code>).</p>
+<p class="no-indent" style="margin-left: 20px;">• Akun Pimpinan / Owner: <code>pemilik@cvhari.dua</code> (Password terenkripsi: <code>password</code>, Role: <code>owner</code>).</p>
+<p class="no-indent" style="margin-left: 20px;">2. <strong>Master Kategori Layanan</strong>:</p>
+<p class="no-indent" style="margin-left: 20px;">• Menginisialisasi 6 kategori resmi: <em>Sablon Kaos & Apparel, Cetak Banner & Spanduk Outdoor, Cetak Brosur & Flyer, Sticker Vinyl & Label, Buku Kalender & Jilid,</em> dan <em>Sablon Kaos</em>.</p>
+<p class="no-indent" style="margin-left: 20px;">3. <strong>Master Produk Katalog & Struktur HPP</strong>:</p>
+<p class="no-indent" style="margin-left: 20px;">• Memasukkan 8 produk katalog unggulan dengan foto mockup realistis di direktori <code>storage/products/</code> serta penetapan HPP modal pokok yang realistis:</p>
+<p class="no-indent" style="margin-left: 20px;">• <em>Sablon Kaos Cotton Combed 30s</em> (Harga Jual: Rp 65.000, Modal Bahan: Rp 38.000, Jasa Desain: Rp 7.000).</p>
+<p class="no-indent" style="margin-left: 20px;">• <em>Sablon Kaos Polo Lacoste Pique</em> (Harga Jual: Rp 85.000, Modal Bahan: Rp 50.000, Jasa Desain: Rp 10.000).</p>
+<p class="no-indent" style="margin-left: 20px;">• <em>Cetak Banner / Spanduk Flexi 280gr</em> (Harga Jual: Rp 25.000, Modal Bahan: Rp 14.000, Jasa Desain: Rp 3.000).</p>
+<p class="no-indent" style="margin-left: 20px;">• <em>Roll Up Banner 60x160cm Alumunium</em> (Harga Jual: Rp 185.000, Modal Bahan: Rp 110.000, Jasa Desain: Rp 20.000).</p>
+<p class="no-indent" style="margin-left: 20px;">• <em>Cetak Brosur / Flyer A4 Art Paper</em> (Harga Jual: Rp 350.000, Modal Bahan: Rp 210.000, Jasa Desain: Rp 35.000).</p>
+<p class="no-indent" style="margin-left: 20px;">• <em>Sticker Vinyl / Bontax Die Cut</em> (Harga Jual: Rp 15.000, Modal Bahan: Rp 8.500, Jasa Desain: Rp 2.000).</p>
+<p class="no-indent" style="margin-left: 20px;">• <em>Cetak Buku Softcover A5 Bookpaper</em> (Harga Jual: Rp 35.000, Modal Bahan: Rp 20.000, Jasa Desain: Rp 4.000).</p>
+<p class="no-indent" style="margin-left: 20px;">• <em>Sablon Kaos Combed 30s Black Edition</em> (Harga Jual: Rp 75.000, Modal Bahan: Rp 45.000, Jasa Desain: Rp 8.000).</p>
+<hr>
+<h3>4.4.5 Kesimpulan Implementasi Basis Data</h3>
+<p>Implementasi basis data pada sistem informasi <strong>CV Hari Dua Putra</strong> telah berhasil dibangun secara solid dan memenuhi kaidah normalisasi basis data (hingga bentuk normal ketiga / <strong>3NF</strong>). Penggunaan DBMS MySQL dengan engine InnoDB, Laravel Migration, dan Eloquent ORM menjamin efisiensi pengolahan data, konsistensi data transaksi finansial kasir, serta skalabilitas sistem dalam menangani pertumbuhan data pesanan workshop di masa mendatang.</p>
+</body>
+</html>

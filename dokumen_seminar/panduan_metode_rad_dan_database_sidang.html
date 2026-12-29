@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Panduan Metode RAD &amp; 15 Tabel Database - CV Hari Dua Putra</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.5; color: #000; max-width: 900px; margin: 30px auto; padding: 0 25px; }
+        h1 { font-size: 15pt; font-weight: bold; text-align: center; text-transform: uppercase; margin-bottom: 6px; }
+        h2 { font-size: 13.5pt; font-weight: bold; margin-top: 24px; margin-bottom: 10px; border-bottom: 1px solid #999; padding-bottom: 4px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 16px; margin-bottom: 6px; }
+        p { text-align: justify; margin: 6px 0; }
+        .meta-box { background: #f8fafc; border: 1px solid #94a3b8; padding: 12px 16px; margin: 14px 0 20px 0; }
+        table { border-collapse: collapse; width: 100%; margin: 10px 0 20px 0; font-size: 11pt; }
+        th, td { border: 1px solid #000; padding: 6px 8px; vertical-align: top; text-align: left; }
+        th { background-color: #d9d9d9; font-weight: bold; text-align: center; }
+        td.center { text-align: center; }
+        ul, ol { margin: 6px 0 12px 24px; }
+        li { margin-bottom: 4px; text-align: justify; }
+        code { font-family: Consolas, monospace; font-size: 10pt; background: #f4f4f4; padding: 1px 4px; }
+        .quote-box { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 10px 14px; margin: 14px 0; font-style: italic; }
+        hr { border: 0; border-top: 1px solid #ccc; margin: 22px 0; }
+    </style>
+</head>
+<body>
+
+<h1>Panduan Persiapan Seminar &amp; Sidang Skripsi</h1>
+<p style="text-align: center; font-weight: bold; font-size: 12.5pt;">Penerapan Nyata Metode <em>Rapid Application Development</em> (RAD) &amp; Penjelasan 15 Tabel Basis Data</p>
+
+<div class="meta-box">
+    <p><strong>Judul Skripsi:</strong> &ldquo;Sistem Transaksi dan Pelacakan Status Pesanan Percetakan dan Sablon Berbasis WhatsApp API&rdquo;</p>
+    <p><strong>Program Studi:</strong> Sistem Informasi &nbsp;|&nbsp; <strong>Metode:</strong> <em>Rapid Application Development</em> (RAD) &nbsp;|&nbsp; <strong>Studi Kasus:</strong> CV Hari Dua Putra (Jombang)</p>
+</div>
+
+<h2>BAGIAN I: 12 FOKUS PERTANYAAN METODE RAD (BERDASARKAN PENERAPAN NYATA)</h2>
+
+<h3>1. Pengertian <em>Rapid Application Development</em> (RAD)</h3>
+<ul>
+    <li><strong>Konsep:</strong> Model pengembangan perangkat lunak yang bersifat <strong>inkremental (bertahap)</strong> dan <strong>iteratif (berulang cepat)</strong> dengan siklus pengerjaan singkat, melibatkan pengguna aktif, dan mengandalkan prototipe berulang.</li>
+    <li><strong>Penerapan Nyata di Skripsi Anda:</strong> RAD digunakan untuk membangun sistem transaksi cetak/sablon, pelacakan status pesanan mandiri, manajemen produksi kasir, analitik pemilik, serta integrasi WhatsApp API (Fonnte) memakai <em>framework</em> Laravel 11 dalam waktu ± 3–4 minggu (November 2026) bersama staf kasir dan pemilik CV Hari Dua Putra.</li>
+</ul>
+
+<h3>2. Alasan Memilih Metode RAD Dibandingkan Metode Waterfall</h3>
+<table>
+    <tr>
+        <th style="width: 24%;">Aspek</th>
+        <th style="width: 38%;">Metode <em>Waterfall</em> (Kurang Sesuai)</th>
+        <th style="width: 38%;">Metode <em>RAD</em> (Tepat untuk Penelitian Ini)</th>
+    </tr>
+    <tr>
+        <td><strong>Kebutuhan Bisnis Dinamis</strong></td>
+        <td>Semua kebutuhan harus final di awal; perubahan di tengah jalan sulit dilakukan.</td>
+        <td>Aturan kasir percetakan terus berkembang saat diuji (seperti <strong>DP 50% vs Lunas 100%</strong>, bantuan desain, dan <strong>modal HPP bahan &amp; desain</strong>). RAD cepat mengakomodasi iterasi tersebut.</td>
+    </tr>
+    <tr>
+        <td><strong>Integrasi WhatsApp API</strong></td>
+        <td>API eksternal baru diuji di bagian akhir setelah seluruh sistem selesai dikodekan.</td>
+        <td>Koneksi <strong>WhatsApp API Fonnte</strong> langsung diuji coba di prototipe sejak awal agar format nota dan <em>chatbot</em> terbukti jalan di HP pelanggan.</td>
+    </tr>
+    <tr>
+        <td><strong>Peran Admin &amp; Owner</strong></td>
+        <td>Pengguna baru bisa mencoba sistem saat program sudah 100% selesai.</td>
+        <td>Admin kasir dan pemilik toko langsung mengevaluasi prototipe per modul sehingga hasil akhir sesuai dengan alur kerja toko nyata.</td>
+    </tr>
+</table>
+
+<h3>3. Tahapan RAD yang Digunakan dalam Penelitian</h3>
+<p>Penelitian ini menerapkan <strong>4 tahapan RAD</strong> (Kendall &amp; Kendall): (1) <em>Requirements Planning</em>, (2) <em>User Design</em>, (3) <em>Construction</em>, dan (4) <em>Cutover</em>, dengan siklus umpan balik cepat antara tahap desain dan konstruksi.</p>
+
+<h3>4. Penerapan Nyata: <em>Requirements Planning</em> (Perencanaan Kebutuhan)</h3>
+<ul>
+    <li><strong>Wawancara &amp; Observasi Masalah:</strong> Ditemukan 3 masalah utama di CV Hari Dua Putra: nota kertas rawan hilang, admin kewalahan membalas chat pelanggan menanyakan status, dan pemilik belum memiliki laporan rinci modal bahan vs biaya desain.</li>
+    <li><strong>Penetapan Ruang Lingkup &amp; Aktor:</strong> Menetapkan 3 aktor utama (<strong>Pelanggan</strong>, <strong>Admin Toko/Kasir</strong>, <strong>Pemilik Toko/Owner</strong>) serta 1 sistem eksternal (<strong>Gateway WhatsApp Fonnte</strong>).</li>
+</ul>
+
+<h3>5. Penerapan Nyata: <em>User Design</em> (Desain Pengguna)</h3>
+<ul>
+    <li><strong>Pemodelan UML &amp; Database:</strong> Menyusun <em>Use Case Diagram</em> (9 Use Case / 12 skenario), 5 <em>Activity Diagram</em>, 6 <em>Sequence Diagram</em>, <em>Class Diagram</em>, serta ERD ternormalisasi (3NF).</li>
+    <li><strong>Prototipe Antarmuka &amp; Masukan Pengguna:</strong> Pelanggan dirancang transaksi tanpa wajib <em>login</em> (<em>zero-friction</em> via nomor WhatsApp <code>628...</code>); admin menyepakati 6 fase produksi; pemilik meminta grafik omzet, perbandingan kas tunai vs transfer, dan rincian HPP.</li>
+</ul>
+
+<h3>6. Penerapan Nyata: <em>Construction</em> (Konstruksi Iteratif di Kode Anda)</h3>
+<p>Bukti nyata bahwa RAD dijalankan secara bertahap/iteratif terlihat langsung pada riwayat migrasi database (<code>database/migrations</code>) dan pengembangan modul:</p>
+<ol>
+    <li><strong>Iterasi 1 (2 Nov 2026):</strong> Pembangunan arsitektur Laravel 11 MVC, autentikasi 2 peran (<code>admin</code> &amp; <code>owner</code>), katalog produk, dan manajemen order dasar.</li>
+    <li><strong>Iterasi 2 (3 Nov 2026):</strong> Penambahan fitur upload berkas desain <em>custom</em> (maks 25 MB) + catatan <code>specification</code> pada <code>order_items</code>, opsi bantuan desain toko, dan foto <em>mockup</em> produk.</li>
+    <li><strong>Iterasi 3 (20–22 Nov 2026):</strong> Perluasan status pengerjaan (menambah <em>Sedang Dikirim</em> &amp; <em>Selesai</em>) serta penambahan metode bayar <strong>Transfer Bank (DP 50% / Lunas 100%) + bukti transfer</strong> dan <strong>Tunai Kasir</strong>.</li>
+    <li><strong>Iterasi 4 (23 Nov 2026):</strong> Penambahan kolom <strong>HPP</strong> (<code>material_cost</code> &amp; <code>design_fee</code>), <strong>audit verifikasi kasir</strong> (<code>payment_confirmed_at</code> &amp; <code>payment_confirmed_by</code>) yang memblokir produksi jika transfer belum disahkan, serta otomasi WhatsApp API (<code>OrderStatusUpdated</code> &rarr; <code>SendWhatsAppNotification</code> &rarr; <code>WhatsAppService</code> + <code>FonnteWebhookController</code>).</li>
+</ol>
+
+<h3>7. Penerapan Nyata: <em>Cutover</em> (Implementasi)</h3>
+<ul>
+    <li><strong><em>Black Box Testing</em>:</strong> Menguji seluruh <strong>9 Use Case</strong> dengan <strong>54 skenario uji (TC-01 s/d TC-54)</strong> dengan hasil <strong>100% Sesuai</strong>.</li>
+    <li><strong>Inisialisasi Data &amp; Peluncuran:</strong> Menjalankan <code>DatabaseSeeder</code> (akun admin, owner, kategori, produk HPP), pelatihan staf kasir &amp; pemilik toko, serta <em>deployment</em> sistem ke domain <code>cvhariduaputra.my.id</code>.</li>
+</ul>
+
+<h3>8. Ringkasan Matriks Penerapan Setiap Tahapan RAD</h3>
+<table>
+    <tr>
+        <th>Tahap RAD</th>
+        <th>Aktivitas Nyata Penelitian</th>
+        <th>Luaran / Hasil Sistem</th>
+    </tr>
+    <tr>
+        <td><strong>1. Requirements Planning</strong></td>
+        <td>Identifikasi masalah workshop CV Hari Dua Putra &amp; kebutuhan 3 aktor + WA API.</td>
+        <td>Dokumen kebutuhan fitur transaksi, pelacakan 6 fase, &amp; notifikasi WhatsApp.</td>
+    </tr>
+    <tr>
+        <td><strong>2. User Design</strong></td>
+        <td>Pemodelan UML, desain ERD 3NF, dan uji desain antarmuka bersama kasir &amp; owner.</td>
+        <td>Use Case, Activity, Sequence, Class Diagram, ERD, &amp; Prototipe UI.</td>
+    </tr>
+    <tr>
+        <td><strong>3. Construction</strong></td>
+        <td>Koding iteratif Laravel 11 + MySQL + JS kalkulator grosir + Fonnte API &amp; Webhook.</td>
+        <td>17 migrasi DB, seluruh Controller MVC, Event-Listener WA, &amp; modul HPP/Laporan.</td>
+    </tr>
+    <tr>
+        <td><strong>4. Cutover</strong></td>
+        <td>Uji <em>Black Box</em> 54 kasus uji, seeding data, pelatihan user, &amp; upload hosting.</td>
+        <td>Status pengujian 100% Sesuai &amp; sistem live operasional.</td>
+    </tr>
+</table>
+
+<h3>9. Keterlibatan Pengguna dalam Pengembangan</h3>
+<ul>
+    <li><strong>Pemilik Toko (<em>Owner</em>):</strong> Menentukan laporan omzet, pemisahan kas tunai vs transfer, dan rincian biaya modal HPP.</li>
+    <li><strong>Admin Toko (<em>Kasir</em>):</strong> Menguji alur verifikasi bukti transfer, mengusulkan blokir produksi sebelum DP disahkan kasir, serta memvalidasi 6 status fase dan format cetak nota.</li>
+    <li><strong>Simulasi Pelanggan:</strong> Memvalidasi kemudahan checkout tanpa login, simulasi diskon grosir, dan kejelasan nota WhatsApp.</li>
+</ul>
+
+<h3>10. Kelebihan dan Kekurangan Metode RAD</h3>
+<ul>
+    <li><strong>Kelebihan:</strong> Waktu pengembangan cepat, revisi fitur (DP 50%, blokir kasir, HPP) cepat ditemukan lewat prototipe, integrasi WhatsApp API langsung teruji, dan pengguna cepat beradaptasi.</li>
+    <li><strong>Kekurangan:</strong> Membutuhkan waktu dan kesediaan aktif pengguna untuk mengevaluasi prototipe secara berkala, serta rentan penambahan fitur melebar (<em>scope creep</em>) bila batasan masalah tidak dijaga.</li>
+</ul>
+
+<h3>11. Alasan RAD Sesuai dengan Kebutuhan Penelitian</h3>
+<p>UMKM percetakan seperti CV Hari Dua Putra memiliki proses bisnis spesifik (kustomisasi file desain besar, DP 50%, bantuan desain) dan membutuhkan sistem cepat jadi tanpa mengganggu produksi harian, sekaligus wajib menguji integrasi eksternal WhatsApp API secara nyata di awal pengembangan.</p>
+
+<h3>12. Hubungan RAD dengan Pengembangan Sistem Transaksi &amp; Pelacakan Pesanan</h3>
+<p>Iterasi RAD secara langsung membentuk kualitas kedua inti penelitian: pada <strong>sistem transaksi</strong> lahir fitur kalkulator grosir otomatis, upload desain 25 MB, DP 50% vs Lunas, dan validasi kasir; sedangkan pada <strong>pelacakan pesanan berbasis WhatsApp API</strong> lahir alur <em>Event-Driven</em> dan <em>chatbot webhook</em> yang otomatis mengirim kabar setiap kali status 6 fase pengerjaan berganti.</p>
+
+<hr>
+
+<h2>BAGIAN II: PENJELASAN 15 TABEL PADA DATABASE SISTEM (KENAPA TERLIHAT ADA 15 ITEM DI PHPMYADMIN?)</h2>
+<p>Saat membuka database <code>percetakan_sablon</code> di phpMyAdmin, terdapat <strong>15 tabel</strong> (yang tampak seperti 15 ikon/folder di bilah kiri). Angka 15 tersebut merupakan gabungan dari <strong>6 tabel inti transaksi percetakan buatan penelitian</strong> dan <strong>9 tabel infrastruktur bawaan framework Laravel 11</strong>.</p>
+
+<h3>A. 6 Tabel Inti Bisnis Percetakan &amp; Pelacakan</h3>
+<table>
+    <tr>
+        <th style="width: 6%;">No</th>
+        <th style="width: 24%;">Nama Tabel</th>
+        <th>Fungsi &amp; Kegunaan di Sistem</th>
+    </tr>
+    <tr><td class="center">1</td><td><code>categories</code></td><td>Menyimpan kategori layanan percetakan dan sablon (Sablon Kaos, Banner, Brosur, Stiker, Buku).</td></tr>
+    <tr><td class="center">2</td><td><code>products</code></td><td>Menyimpan katalog produk, deskripsi, foto mockup, harga jual, stok, serta HPP modal bahan (<code>material_cost</code>) dan jasa desain (<code>design_fee</code>).</td></tr>
+    <tr><td class="center">3</td><td><code>customers</code></td><td>Menyimpan identitas pemesan (nama, alamat, dan nomor WhatsApp unik berformat <code>628...</code>).</td></tr>
+    <tr><td class="center">4</td><td><code>orders</code></td><td>Tabel induk transaksi pesanan: nomor order unik (<code>ORD-...</code>), total biaya, 6 fase status produksi, metode &amp; skema bayar (DP 50% / Lunas / Tunai), bukti transfer, dan nama kasir pengonfirmasi.</td></tr>
+    <tr><td class="center">5</td><td><code>order_items</code></td><td>Rincian produk dalam tiap pesanan: jumlah pcs, spesifikasi ukuran/warna/konsep, harga, dan lokasi berkas desain <em>custom</em>.</td></tr>
+    <tr><td class="center">6</td><td><code>order_status_histories</code></td><td>Rekam jejak kronologis setiap perubahan tahapan pengerjaan produksi untuk ditampilkan di fitur <strong>Lacak Pesanan</strong>.</td></tr>
+</table>
+
+<h3>B. 9 Tabel Sistem &amp; Keamanan Bawaan Framework Laravel 11</h3>
+<table>
+    <tr>
+        <th style="width: 6%;">No</th>
+        <th style="width: 24%;">Nama Tabel</th>
+        <th>Fungsi Sistem Bawaan Laravel</th>
+    </tr>
+    <tr><td class="center">7</td><td><code>users</code></td><td>Menyimpan akun login pengguna internal (<strong>Admin Toko</strong> dan <strong>Pemilik Toko / Owner</strong>) lengkap dengan <em>role</em> dan password hash.</td></tr>
+    <tr><td class="center">8</td><td><code>sessions</code></td><td>Menyimpan sesi login admin/owner dan menampung <strong>keranjang belanja sementara pelanggan</strong> (karena <code>SESSION_DRIVER=database</code>).</td></tr>
+    <tr><td class="center">9</td><td><code>migrations</code></td><td>Mencatat 17 riwayat versi migrasi pembentuk seluruh struktur tabel database (Batch 1 s/d Batch 8).</td></tr>
+    <tr><td class="center">10</td><td><code>password_reset_tokens</code></td><td>Menyimpan token keamanan sementara apabila pengguna internal melakukan reset kata sandi.</td></tr>
+    <tr><td class="center">11</td><td><code>cache</code></td><td>Menyimpan salinan data sementara di database untuk mempercepat performa pembacaan aplikasi.</td></tr>
+    <tr><td class="center">12</td><td><code>cache_locks</code></td><td>Pengunci proses atomik untuk mencegah bentrok penulisan <em>cache</em> secara bersamaan.</td></tr>
+    <tr><td class="center">13</td><td><code>jobs</code></td><td>Antrean pekerjaan latar belakang (<em>queue</em>) agar proses berat tidak memperlambat tampilan halaman pengguna.</td></tr>
+    <tr><td class="center">14</td><td><code>job_batches</code></td><td>Pengelompokan antrean tugas latar belakang secara massal.</td></tr>
+    <tr><td class="center">15</td><td><code>failed_jobs</code></td><td>Pencatatan log jika ada pekerjaan antrean latar belakang yang gagal dijalankan server.</td></tr>
+</table>
+
+<div class="quote-box">
+    <strong>Tips Jawaban ke Penguji:</strong> &ldquo;Pada implementasi MySQL terdapat total 15 tabel: 7 tabel entitas bisnis yang kami rancang khusus untuk transaksi percetakan, HPP, dan pelacakan status (termasuk <code>users</code>), sedangkan 8 tabel lainnya adalah tabel infrastruktur standar Laravel 11 (seperti <code>sessions</code> untuk keranjang belanja, <code>migrations</code> untuk kontrol versi skema, <code>cache</code>, dan <code>jobs</code>).&rdquo;
+</div>
+
+</body>
+</html>
